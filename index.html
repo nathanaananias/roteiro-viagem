@@ -118,6 +118,12 @@
       box-shadow: 0 2px 0 var(--ink);
       letter-spacing: 0.5px;
     }
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .hud-pill {
       background: rgba(30, 32, 40, 0.3);
       color: #FFFFFF;
@@ -128,6 +134,30 @@
       font-size: 0.78rem;
       font-weight: 600;
     }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(30, 32, 40, 0.3);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FBD000;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+    .sync-pill.online .sync-dot { background: #43B047; }
+    .sync-pill.offline .sync-dot { background: #E52521; }
+    .sync-pill.local .sync-dot { background: #FBD000; }
 
     /* Seleção rápida de personagem no topo */
     .story-bar {
@@ -813,7 +843,13 @@
           <div class="logo-text">TRAVEL WORLD</div>
           <span class="coop-badge">CO-OP</span>
         </div>
-        <div class="hud-pill" id="hudStatus">★ 0 Fases • 2 Players</div>
+        <div class="hud-group">
+          <div class="hud-pill" id="hudStatus">★ 0 Fases • 2 Players</div>
+          <div class="sync-pill local" id="syncStatus" title="Estado da sincronização em tempo real">
+            <span class="sync-dot"></span>
+            <span id="syncStatusText">Local</span>
+          </div>
+        </div>
       </div>
       <div class="story-bar" id="familyStoryBar"></div>
     </div>
@@ -1036,10 +1072,13 @@
   <script>
     const COLORS = ['#E52521', '#43B047', '#0EA5E9', '#7C3AED', '#F59E0B', '#EC4899'];
     const STORAGE_KEY = 'guia_viagem_familias_v2';
+    const LOCAL_PLAYER_KEY = 'travel_world_local_player_v1';
     let bagFilter = 'Todos';
     let pendingAction = null;
+    let isRemoteUpdate = false;
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+    const savedLocal = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    let state = savedLocal || {
       currentFamilyId: 'cantero',
       families: [
         { id: 'cantero', name: 'Família Cantero', color: '#E52521' },
@@ -1049,6 +1088,10 @@
       itinerary: [],
       bags: []
     };
+    const savedPlayerId = localStorage.getItem(LOCAL_PLAYER_KEY);
+    if (savedPlayerId && state.families.some(f => f.id === savedPlayerId)) {
+      state.currentFamilyId = savedPlayerId;
+    }
 
     function getPlayerColor(idx, fam) {
       if (idx === 0) return '#E52521';
@@ -1057,9 +1100,46 @@
       return fam.color || COLORS[idx % COLORS.length];
     }
 
-    function saveState() {
+    function getSharedPayload() {
+      return {
+        families: state.families,
+        ideas: state.ideas,
+        itinerary: state.itinerary,
+        bags: state.bags
+      };
+    }
+
+    function updateSyncBadge(mode, label) {
+      const pill = document.getElementById('syncStatus');
+      const text = document.getElementById('syncStatusText');
+      if (!pill || !text) return;
+      pill.className = 'sync-pill ' + mode;
+      text.textContent = label;
+    }
+
+    function applyRemoteState(data) {
+      if (!data) return;
+      isRemoteUpdate = true;
+      const localPlayer = localStorage.getItem(LOCAL_PLAYER_KEY) || state.currentFamilyId;
+      state.families = Array.isArray(data.families) && data.families.length ? data.families : state.families;
+      state.ideas = Array.isArray(data.ideas) ? data.ideas : [];
+      state.itinerary = Array.isArray(data.itinerary) ? data.itinerary : [];
+      state.bags = Array.isArray(data.bags) ? data.bags : [];
+      state.currentFamilyId = state.families.some(f => f.id === localPlayer)
+        ? localPlayer
+        : (state.families[0]?.id || 'cantero');
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
+      isRemoteUpdate = false;
+    }
+
+    function saveState() {
+      localStorage.setItem(LOCAL_PLAYER_KEY, state.currentFamilyId);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      if (!isRemoteUpdate && window.TravelCloud && typeof window.TravelCloud.save === 'function') {
+        window.TravelCloud.save(getSharedPayload());
+      }
     }
 
     function switchTab(tabId, btn) {
@@ -1119,7 +1199,9 @@
 
     function setCurrentFamily(id) {
       state.currentFamilyId = id;
-      saveState();
+      localStorage.setItem(LOCAL_PLAYER_KEY, id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
     }
 
     function editFamily(e, id) {
@@ -1543,6 +1625,79 @@
     }
 
     renderAll();
+  </script>
+
+  <!-- Firebase Firestore (Sincronização em Tempo Real entre telemóveis) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    // 1. Cola aqui a configuração do teu projeto Firebase (Configurações do projeto > Seus apps > Web):
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAEGpqAUKOXmBPfrydeBgcEw5nHbmVX09E",
+      authDomain: "travel-world-coop.firebaseapp.com",
+      databaseURL: "https://travel-world-coop-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "travel-world-coop",
+      storageBucket: "travel-world-coop.firebasestorage.app",
+      messagingSenderId: "534215806252",
+      appId: "1:534215806252:web:ac9ea463dc1066925d3089"
+    };
+
+    // Identificador da viagem partilhada (opcional: usar ?sala=nome-da-viagem no link)
+    const params = new URLSearchParams(window.location.search);
+    const ROOM_ID = (params.get('sala') || 'grupo-principal').replace(/[^a-zA-Z0-9_-]/g, '-');
+
+    const isConfigured = FIREBASE_CONFIG.apiKey &&
+      !FIREBASE_CONFIG.apiKey.includes('COLAR_AQUI') &&
+      FIREBASE_CONFIG.projectId &&
+      !FIREBASE_CONFIG.projectId.includes('COLAR_AQUI');
+
+    if (!isConfigured) {
+      updateSyncBadge('local', 'Local');
+      window.TravelCloud = { save: () => {} };
+    } else {
+      updateSyncBadge('local', 'A ligar...');
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getFirestore(app);
+        const tripRef = doc(db, 'travel_world', ROOM_ID);
+
+        const pushToCloud = async (payload) => {
+          try {
+            await setDoc(tripRef, {
+              ...payload,
+              updatedAt: serverTimestamp()
+            });
+            updateSyncBadge('online', 'Online');
+          } catch (err) {
+            console.error('Erro ao guardar no Firestore:', err);
+            updateSyncBadge('offline', 'Erro sync');
+          }
+        };
+
+        window.TravelCloud = { save: pushToCloud };
+
+        onSnapshot(
+          tripRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              applyRemoteState(snapshot.data());
+              updateSyncBadge('online', 'Online');
+            } else {
+              // Primeira ligação: publica os dados locais atuais na nuvem
+              pushToCloud(getSharedPayload());
+            }
+          },
+          (err) => {
+            console.error('Erro no listener do Firestore:', err);
+            updateSyncBadge('offline', 'Offline');
+          }
+        );
+      } catch (err) {
+        console.error('Erro ao inicializar Firebase:', err);
+        updateSyncBadge('offline', 'Erro');
+      }
+    }
   </script>
 </body>
 </html>
