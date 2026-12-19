@@ -963,8 +963,12 @@
             <input type="text" id="tripDuration" placeholder="Ex.: calculado ao selecionar" />
           </div>
           <div>
-            <label>Custo estimado (€)</label>
-            <input type="text" id="tripCost" placeholder="Ex.: 25 €" />
+            <label>Portagem estimada (€) · Europa</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="tripCost" placeholder="Calculada ao selecionar (editável)" style="margin-bottom:0;" />
+              <button type="button" class="btn-white btn-sm" onclick="openExactTolls()" title="Consultar portagens exatas no ViaMichelin (Europa)">🪙 Exata</button>
+            </div>
+            <div id="tollHint" style="font-size:0.72rem; color:var(--muted); margin-top:4px; margin-bottom:10px;"></div>
           </div>
         </div>
         <label>Notas / Dicas (opcional)</label>
@@ -1238,52 +1242,121 @@
         box.innerHTML = '<div class="suggestion-item" style="color:var(--muted);">A procurar endereços...</div>';
         box.classList.add('open');
         try {
-          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=pt&q=${encodeURIComponent(query)}`);
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&accept-language=pt&q=${encodeURIComponent(query)}`);
           const data = await res.json();
           if (!data.length) {
             box.innerHTML = '<div class="suggestion-item" style="color:var(--muted);">Nenhum endereço encontrado.</div>';
             return;
           }
-          box.innerHTML = data.map(place => `
-            <div class="suggestion-item" onclick="selectAddress('${inputId}', '${boxId}', ${place.lat}, ${place.lon}, '${place.display_name.replace(/'/g, "\\'")}')">
-              📍 ${place.display_name}
-            </div>
-          `).join('');
+          box.innerHTML = data.map(place => {
+            const cc = (place.address && place.address.country_code ? place.address.country_code : '').toUpperCase();
+            return `
+              <div class="suggestion-item" onclick="selectAddress('${inputId}', '${boxId}', ${place.lat}, ${place.lon}, '${place.display_name.replace(/'/g, "\\'")}', '${cc}')">
+                📍 ${place.display_name}
+              </div>
+            `;
+          }).join('');
         } catch {
           box.innerHTML = '<div class="suggestion-item" style="color:var(--muted);">Erro ao pesquisar endereços.</div>';
         }
       }, 400);
     }
 
-    function selectAddress(inputId, boxId, lat, lon, fullName) {
+    function selectAddress(inputId, boxId, lat, lon, fullName, countryCode = '') {
       document.getElementById(inputId).value = fullName;
       const box = document.getElementById(boxId);
       box.classList.remove('open');
       box.innerHTML = '';
-      selectedCoords[inputId] = { lat, lon };
+      selectedCoords[inputId] = { lat, lon, countryCode };
       if (selectedCoords.tripFrom && selectedCoords.tripTo) calculateAutoRouteTime();
+    }
+
+    /* Estimativa gratuita de portagens/vinhetas na Europa (Ligeiro Classe 1) */
+    const EUROPE_TOLL_PER_KM = {
+      PT: 0.08, ES: 0.03, FR: 0.10, IT: 0.08, HR: 0.07, GR: 0.06, PL: 0.05, NO: 0.06
+    };
+    const EUROPE_VIGNETTES = {
+      AT: { cost: 12.40, label: 'vinheta Áustria (10d)' },
+      CH: { cost: 42.00, label: 'vinheta Suíça (anual)' },
+      SI: { cost: 16.00, label: 'vinheta Eslovénia (7d)' },
+      CZ: { cost: 11.50, label: 'vinheta Chéquia (10d)' },
+      HU: { cost: 16.50, label: 'vinheta Hungria (10d)' },
+      SK: { cost: 10.80, label: 'vinheta Eslováquia (10d)' },
+      BG: { cost: 8.00, label: 'vinheta Bulgária (7d)' },
+      RO: { cost: 3.00, label: 'vinheta Roménia (7d)' }
+    };
+    const EUROPE_FREE_MOTORWAYS = new Set(['DE','NL','BE','LU','SE','DK','FI','EE','LV','LT','GB','IE']);
+
+    function estimateEuropeToll(km, fromCC, toCC) {
+      const codes = [...new Set([fromCC, toCC].filter(Boolean))];
+      if (!codes.length) return { value: null, note: 'Clica em "Exata" para ver no ViaMichelin.' };
+
+      const kmPerCountry = km / codes.length;
+      let total = 0;
+      const parts = [];
+
+      codes.forEach(cc => {
+        if (EUROPE_TOLL_PER_KM[cc] !== undefined) {
+          total += kmPerCountry * EUROPE_TOLL_PER_KM[cc];
+          parts.push(cc);
+        } else if (EUROPE_VIGNETTES[cc]) {
+          total += EUROPE_VIGNETTES[cc].cost;
+          parts.push(EUROPE_VIGNETTES[cc].label);
+        } else if (EUROPE_FREE_MOTORWAYS.has(cc)) {
+          parts.push(`${cc}: autoestrada grátis`);
+        }
+      });
+
+      if (!parts.length) return { value: null, note: 'País fora da tabela. Consulta "Exata" (ViaMichelin).' };
+      const rounded = Math.round(total * 2) / 2;
+      if (rounded === 0) {
+        return { value: '0 €', note: `${parts.join(' + ')} (exceto pontes/túneis).` };
+      }
+      const crossNote = codes.length > 1 ? ' • estimativa entre países' : '';
+      return {
+        value: `≈ ${rounded.toFixed(2).replace('.', ',')} €`,
+        note: `Estimativa Europa (${parts.join(' + ')})${crossNote}. Confirma em "Exata".`
+      };
+    }
+
+    function openExactTolls() {
+      const from = document.getElementById('tripFrom').value.trim();
+      const to = document.getElementById('tripTo').value.trim();
+      if (!from || !to) return alert('Preencha o local de saída e o destino.');
+      const url = `https://www.viamichelin.com/routes?departure=${encodeURIComponent(from)}&arrival=${encodeURIComponent(to)}`;
+      window.open(url, '_blank');
     }
 
     async function calculateAutoRouteTime() {
       const from = selectedCoords.tripFrom;
       const to = selectedCoords.tripTo;
       const durationInput = document.getElementById('tripDuration');
+      const costInput = document.getElementById('tripCost');
+      const tollHint = document.getElementById('tollHint');
       durationInput.value = 'A calcular tempo de viagem...';
+      if (tollHint) tollHint.textContent = 'A estimar portagens na Europa...';
       try {
         const url = `https://router.project-osrm.org/route/v1/driving/${from.lon},${from.lat};${to.lon},${to.lat}?overview=false`;
         const res = await fetch(url);
         const data = await res.json();
         if (data.routes && data.routes.length) {
           const mins = Math.round(data.routes[0].duration / 60);
-          const km = (data.routes[0].distance / 1000).toFixed(1);
+          const kmNum = data.routes[0].distance / 1000;
+          const km = kmNum.toFixed(1);
           const h = Math.floor(mins / 60);
           const m = mins % 60;
           durationInput.value = `${h > 0 ? `${h}h ${m}min` : `${mins} min`} de carro (${km} km)`;
+
+          const est = estimateEuropeToll(kmNum, from.countryCode, to.countryCode);
+          if (est.value !== null && costInput) costInput.value = est.value;
+          if (tollHint) tollHint.textContent = est.note;
         } else {
           durationInput.value = 'Ver no World Map';
+          if (tollHint) tollHint.textContent = '';
         }
       } catch {
         durationInput.value = 'Ver no World Map';
+        if (tollHint) tollHint.textContent = '';
       }
     }
 
