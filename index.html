@@ -1,55 +1,78 @@
-<!DOCTYPE html>
-<html lang="pt">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Guia 42 — Não Entre em Pânico! · Edição Co-Op</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #2b2d3c;
-      --bg-panel: #1f2233;
-      --bg-card: #24283d;
-      --border-light: #e0e0e0;
-      --border-inner: #5a6080;
-      --text-main: #f4f5f7;
-      --text-muted: #b4bacb;
-      /* Cores clássicas do comando SNES */
-      --snes-purple: #7c5cdb;
-      --snes-blue: #2b59c3;
-      --snes-red: #d93829;
-      --snes-yellow: #f2c12e;
-      --snes-green: #2e9c4f;
-      --snes-gray: #e0e0e0;
+      /* 60% Fundo / Superfícies */
+      --bg-main: #F4F4F6;
+      --bg-header: #EAEAEF;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border: #D1D5DB;
+      --border-soft: #E5E7EB;
+
+      /* 30% Estrutura / Texto */
+      --text-main: #1E2028;
+      --text-secondary: #64748B;
+      --text-ghost: #475569;
+
+      /* 10% Destaque Principal (Índigo/Roxo SNES) */
+      --accent: #5C52B5;
+      --accent-hover: #4B429E;
+      --accent-soft: #F1F0FA;
+
+      /* Micro-detalhes nostálgicos do comando SNES */
+      --snes-blue: #2563EB;
+      --snes-yellow: #EAB308;
+      --snes-green: #16A34A;
+      --snes-red: #DC2626;
+
+      --shadow-sm: 0 1px 2px rgba(30, 32, 40, 0.05), 0 2px 6px rgba(30, 32, 40, 0.03);
+      --shadow-md: 0 8px 24px rgba(30, 32, 40, 0.09);
+      --radius: 10px;
+      --radius-sm: 8px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--bg-dark);
+      background-color: var(--bg-main);
       color: var(--text-main);
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 24px 24px;
-      padding-bottom: 100px;
+      padding-bottom: 96px;
       min-height: 100vh;
+      line-height: 1.5;
     }
 
-    /* Fonte pixel art apenas para títulos, cabeçalhos e selos */
-    .pixel-font {
+    /* Fonte pixel art EXCLUSIVAMENTE no logótipo principal */
+    .logo-pixel {
       font-family: 'Press Start 2P', monospace;
-      line-height: 1.45;
+      font-size: 1rem;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Cabeçalho retro SNES */
+    /* Títulos modernos e limpos */
+    h1, h2, h3, .card-title, .level-header {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    /* Cabeçalho claro inspirado no hardware SNES */
     header {
-      background: var(--bg-panel);
-      border-bottom: 3px solid var(--border-light);
-      box-shadow: 0 4px 0 #121420;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
       padding: 14px 16px 12px;
       position: sticky;
       top: 0;
@@ -65,41 +88,35 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .brand-title {
-      font-size: 1.05rem;
-      color: var(--snes-yellow);
-      text-shadow: 2px 2px 0 #000;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 12px;
     }
     .brand-sub {
-      font-size: 0.72rem;
-      color: var(--snes-gray);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
       margin-top: 4px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
+      font-weight: 500;
     }
     .snes-dots {
       display: inline-flex;
       gap: 6px;
       align-items: center;
+      padding: 5px 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
     }
     .snes-dot {
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      border: 1.5px solid #000;
     }
 
-    /* Barra de seleção de Player (Co-Op Party) */
+    /* Seletor de Player (Co-Op Party) */
     .story-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
     .story-bar::-webkit-scrollbar { display: none; }
@@ -109,32 +126,35 @@
       align-items: center;
       gap: 7px;
       padding: 7px 12px;
-      border-radius: 4px;
-      background: #353952;
-      border: 2px solid #5a6080;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-ghost);
       cursor: pointer;
-      transition: transform 0.1s;
+      transition: all 0.15s ease;
+      box-shadow: none;
+    }
+    .story-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
     .story-chip.active {
-      background: #141726;
-      color: #fff;
-      border-color: var(--snes-yellow);
-      box-shadow: 0 2px 0 #000;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
     }
     .chip-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      border: 1px solid #000;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
     }
 
     /* Conteúdo Principal */
     main {
       max-width: 780px;
-      margin: 18px auto;
+      margin: 20px auto;
       padding: 0 14px;
     }
 
@@ -145,41 +165,42 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Caixa de Diálogo estilo RPG SNES (Chrono Trigger / Final Fantasy) */
+    /* Cartões limpos */
     .rpg-box {
       background: var(--bg-card);
-      border: 3px solid var(--border-light);
-      outline: 2px solid #0d0f1a;
-      box-shadow: inset 0 0 0 2px var(--border-inner), 0 6px 0 #121420;
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
+
+    /* Cartão de destaque "Não Entre em Pânico!" */
     .rpg-hero {
-      background: linear-gradient(135deg, #2b59c3 0%, #7c5cdb 100%);
-      border: 3px solid var(--border-light);
-      outline: 2px solid #0d0f1a;
-      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25), 0 6px 0 #121420;
-      border-radius: 6px;
-      padding: 18px;
-      margin-bottom: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
     .rpg-hero h2 {
-      font-size: 0.9rem;
-      color: var(--snes-yellow);
-      text-shadow: 2px 2px 0 #000;
-      margin-bottom: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
     }
     .rpg-hero p {
       font-size: 0.9rem;
+      color: var(--text-secondary);
       line-height: 1.5;
-      color: #fff;
     }
 
     .card-title {
-      font-size: 0.82rem;
-      color: var(--snes-yellow);
-      text-shadow: 2px 2px 0 #000;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -188,41 +209,46 @@
     }
 
     /* Formulários */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
 
     label {
       display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--snes-gray);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
       margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 2px solid var(--border-inner);
-      border-radius: 4px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       font-family: 'Inter', sans-serif;
-      font-size: 0.94rem;
-      background: #141726;
-      color: #fff;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      color: var(--text-main);
       margin-bottom: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #94A3B8;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--snes-yellow);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(92, 82, 181, 0.14);
     }
 
-    /* Botões estilo SNES */
+    /* Botões táteis e modernos */
     button, .btn-link {
       font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      padding: 11px 15px;
-      border: 2px solid #000;
-      border-radius: 4px;
+      font-weight: 600;
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       font-size: 0.88rem;
       display: inline-flex;
@@ -230,18 +256,42 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      box-shadow: 0 3px 0 #000;
-      transition: transform 0.08s;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
     }
-    button:active, .btn-link:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+    button:active, .btn-link:active { transform: scale(0.98); }
 
-    .btn-purple { background: var(--snes-purple); color: #fff; }
-    .btn-blue { background: var(--snes-blue); color: #fff; }
-    .btn-red { background: var(--snes-red); color: #fff; }
-    .btn-yellow { background: var(--snes-yellow); color: #141726; }
-    .btn-green { background: var(--snes-green); color: #fff; }
-    .btn-gray { background: #3b405c; color: #fff; border-color: var(--border-inner); }
-    .btn-sm { padding: 7px 11px; font-size: 0.78rem; }
+    /* Ação primária única (10% destaque SNES Índigo) */
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Botão secundário / Ghost discreto */
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-ghost);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: #94A3B8;
+    }
+
+    /* Botão subtil para ações de suporte */
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .btn-soft:hover {
+      background: #E4E1F7;
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 7px; }
     .btn-full { width: 100%; }
 
     /* Lista Co-Op Party */
@@ -249,25 +299,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px;
-      border-radius: 4px;
-      background: #171a2b;
-      border: 2px solid var(--border-inner);
-      margin-bottom: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 8px;
       gap: 10px;
     }
     .family-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 4px;
-      border: 2px solid #000;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.82rem;
       flex-shrink: 0;
+    }
+    .player-tag {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     /* Autocompletar Endereços */
@@ -278,10 +334,10 @@
       top: calc(100% - 2px);
       left: 0;
       right: 0;
-      background: #141726;
-      border: 2px solid var(--snes-yellow);
-      border-radius: 4px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      background: #FFFFFF;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
       z-index: 60;
       max-height: 220px;
       overflow-y: auto;
@@ -290,21 +346,21 @@
     .suggestion-item {
       padding: 10px 12px;
       font-size: 0.85rem;
-      border-bottom: 1px solid var(--border-inner);
+      border-bottom: 1px solid var(--border-soft);
       cursor: pointer;
-      color: #fff;
+      color: var(--text-main);
       line-height: 1.35;
     }
     .suggestion-item:last-child { border-bottom: none; }
-    .suggestion-item:hover { background: var(--snes-blue); }
+    .suggestion-item:hover { background: var(--accent-soft); }
 
     /* Ideias & Votação */
     .idea-card {
-      border: 2px solid var(--border-inner);
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       padding: 14px;
       margin-bottom: 12px;
-      background: #171a2b;
+      background: #FFFFFF;
     }
     .idea-header {
       display: flex;
@@ -317,48 +373,52 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.7rem;
-      font-weight: 800;
+      font-size: 0.68rem;
+      font-weight: 700;
       padding: 3px 8px;
-      border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
-    .badge-approved { background: var(--snes-green); color: #fff; }
+    .badge-approved {
+      background: #DCFCE7;
+      color: #15803D;
+    }
     .vote-bar-wrap { margin: 10px 0; }
     .vote-bar-label {
       display: flex;
       justify-content: space-between;
       font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-secondary);
       margin-bottom: 5px;
     }
     .vote-bar-track {
-      height: 10px;
-      background: #0d0f1a;
-      border: 1.5px solid var(--border-inner);
-      border-radius: 2px;
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 999px;
       overflow: hidden;
     }
     .vote-bar-fill {
       height: 100%;
+      border-radius: 999px;
       transition: width 0.3s ease;
     }
     .idea-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     /* Log do Dia / Níveis */
     .level-block {
-      margin-bottom: 18px;
-      border: 2px dashed var(--border-inner);
-      border-radius: 6px;
-      padding: 12px;
-      background: rgba(16, 18, 30, 0.45);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--bg-subtle);
     }
     .level-header {
-      font-size: 0.76rem;
-      color: var(--snes-yellow);
-      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -366,51 +426,61 @@
       gap: 6px;
     }
     .route-card {
-      border: 2px solid var(--border-inner);
-      border-left: 5px solid var(--snes-purple);
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
       padding: 13px;
       margin-bottom: 10px;
-      background: #171a2b;
+      background: #FFFFFF;
     }
     .route-path {
       font-weight: 700;
       font-size: 0.96rem;
       margin: 6px 0;
-      color: #fff;
+      color: var(--text-main);
     }
     .route-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       font-size: 0.78rem;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .meta-pill {
-      background: #2b2d3c;
-      border: 1px solid var(--border-inner);
-      padding: 3px 8px;
-      border-radius: 3px;
-      color: var(--snes-gray);
+      background: var(--bg-main);
+      border: 1px solid var(--border-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--text-ghost);
       font-weight: 600;
     }
-    .stage-clear {
+    .stage-clear-wrap {
       text-align: right;
       margin-top: 8px;
-      font-size: 0.65rem;
-      color: var(--snes-green);
-      letter-spacing: 0.5px;
+    }
+    .stage-clear {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #15803D;
+      background: #DCFCE7;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     /* Inventário */
     .towel-note {
-      background: #332c14;
-      border: 2px solid var(--snes-yellow);
-      color: var(--snes-yellow);
+      background: #FEF9C3;
+      border: 1px solid #FDE047;
+      color: #854D0E;
       padding: 9px 12px;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
       margin-bottom: 14px;
     }
     .filter-row {
@@ -423,17 +493,24 @@
     }
     .filter-chip {
       padding: 6px 12px;
-      border-radius: 4px;
-      background: #171a2b;
+      border-radius: 999px;
+      background: #FFFFFF;
       font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      border: 2px solid var(--border-inner);
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: none;
     }
-    .filter-chip.active { background: var(--snes-purple); color: #fff; border-color: #fff; }
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
 
     .list-item {
       display: flex;
@@ -441,12 +518,12 @@
       justify-content: space-between;
       gap: 10px;
       padding: 11px 12px;
-      border-radius: 4px;
-      border: 2px solid var(--border-inner);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
       margin-bottom: 8px;
-      background: #171a2b;
+      background: #FFFFFF;
     }
-    .list-item.done { opacity: 0.5; }
+    .list-item.done { opacity: 0.55; background: var(--bg-subtle); }
     .list-item.done .item-text { text-decoration: line-through; }
 
     /* Clima */
@@ -454,14 +531,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #171a2b;
-      border: 2px solid var(--snes-yellow);
-      color: var(--snes-yellow);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
       padding: 10px 14px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      margin-top: 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-top: 12px;
     }
 
     /* Gráfico Geral de Aprovação */
@@ -469,41 +546,42 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 12px;
-      background: #171a2b;
-      border-radius: 4px;
-      border: 2px solid var(--border-inner);
-      margin-bottom: 12px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
     }
     .donut {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      color: #fff;
-      border: 2px solid #000;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--text-main);
     }
 
     /* Rodapé Easter Egg */
     .retro-footer {
       text-align: center;
-      padding: 18px 10px 10px;
-      font-size: 0.62rem;
-      color: var(--text-muted);
-      letter-spacing: 0.8px;
+      padding: 16px 10px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.6px;
     }
 
     /* Navegação Inferior Fixa */
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: var(--bg-panel);
-      border-top: 3px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
       padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
@@ -511,25 +589,24 @@
     }
     .nav-btn {
       background: transparent;
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       padding: 6px 10px;
-      border: 2px solid transparent;
-      border-radius: 4px;
-      box-shadow: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
       flex: 1;
       max-width: 120px;
     }
-    .nav-btn span.icon { font-size: 1.2rem; }
+    .nav-btn span.icon { font-size: 1.15rem; }
     .nav-btn.active {
-      color: var(--snes-yellow);
-      background: #2b2d3c;
-      border-color: var(--snes-yellow);
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
     }
 
     /* Modal */
@@ -537,7 +614,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(10, 12, 22, 0.75);
+      background: rgba(30, 32, 40, 0.45);
+      backdrop-filter: blur(2px);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -545,14 +623,13 @@
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
-      background: var(--bg-card);
-      border: 3px solid var(--border-light);
-      outline: 2px solid #000;
-      box-shadow: inset 0 0 0 2px var(--border-inner), 0 12px 0 #000;
-      border-radius: 6px;
-      padding: 20px;
-      max-width: 440px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 430px;
       width: 100%;
+      box-shadow: var(--shadow-md);
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
   </style>
@@ -563,7 +640,7 @@
     <div class="header-inner">
       <div class="brand-row">
         <div>
-          <div class="brand-title pixel-font">🚀 GUIA 42</div>
+          <div class="logo-pixel">GUIA 42</div>
           <div class="brand-sub">Não Entre em Pânico! · Edição Co-Op</div>
         </div>
         <div class="snes-dots" aria-hidden="true">
@@ -581,21 +658,21 @@
     <!-- SEPARADOR 1: CO-OP PARTY & CLIMA -->
     <section id="tab-familias" class="tab-section active">
       <div class="rpg-hero">
-        <h2 class="pixel-font">Não Entre em Pânico!</h2>
+        <h2>Não Entre em Pânico!</h2>
         <p>Reúne o teu esquadrão Co-Op, vota nos próximos Save Points e ativa o Salto de Improbabilidade para traçar a rota no mapa.</p>
       </div>
 
       <div class="rpg-box">
-        <div class="card-title pixel-font">🎮 Co-Op Party</div>
+        <div class="card-title">Co-Op Party</div>
         <div id="familiesList"></div>
-        <div style="display: flex; gap: 8px; margin-top: 10px;">
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
           <input type="text" id="newFamilyName" placeholder="Ex.: Família Silva (novo Player)" style="margin-bottom: 0;" />
-          <button class="btn-purple" onclick="addFamily()">+ Add</button>
+          <button class="btn-primary" onclick="addFamily()">+ Add</button>
         </div>
       </div>
 
       <div class="rpg-box">
-        <div class="card-title pixel-font">🌤️ Sensor Atmosférico</div>
+        <div class="card-title">Sensor Atmosférico</div>
         <div class="grid-2">
           <div>
             <label>Cidade / Setor</label>
@@ -606,7 +683,7 @@
             <input type="date" id="weatherDate" />
           </div>
         </div>
-        <button class="btn-yellow btn-full" onclick="checkWeather()">Consultar Previsão</button>
+        <button class="btn-primary btn-full" onclick="checkWeather()">Consultar Previsão</button>
         <div id="weatherResult"></div>
       </div>
     </section>
@@ -614,16 +691,16 @@
     <!-- SEPARADOR 2: IDEIAS & VOTAÇÃO -->
     <section id="tab-ideias" class="tab-section">
       <div class="rpg-box">
-        <div class="card-title pixel-font">📡 Nova Entrada do Guia</div>
+        <div class="card-title">Nova Entrada do Guia</div>
         <label>Nome do local, atração ou estalagem</label>
         <input type="text" id="ideaTitle" placeholder="Ex.: Torre de Belém, Elétrico 28..." />
         <label>Entrada do Guia (notas / por que ir?)</label>
         <input type="text" id="ideaDesc" placeholder="Ex.: Ótimo Save Point para fotos" />
-        <button class="btn-yellow btn-full" onclick="addIdea()">+ Publicar Sugestão</button>
+        <button class="btn-primary btn-full" onclick="addIdea()">+ Publicar Sugestão</button>
       </div>
 
       <div class="rpg-box">
-        <div class="card-title pixel-font">📊 Votação da Party</div>
+        <div class="card-title">Votação da Party</div>
         <div id="ideasSummaryChart"></div>
         <div id="ideasList"></div>
       </div>
@@ -632,7 +709,7 @@
     <!-- SEPARADOR 3: SALTO DE IMPROBABILIDADE (MAPS) & LOG DO DIA -->
     <section id="tab-roteiro" class="tab-section">
       <div class="rpg-box">
-        <div class="card-title pixel-font">🌀 Salto de Improbabilidade (Maps)</div>
+        <div class="card-title">Salto de Improbabilidade (Maps)</div>
         <div class="grid-2">
           <div>
             <label>Data de ida</label>
@@ -652,9 +729,9 @@
               style="margin-bottom:0;" />
             <div id="fromSuggestions" class="suggestions-box"></div>
           </div>
-          <button type="button" class="btn-gray btn-sm" onclick="searchMaps('tripFrom')" title="Ver no Google Maps">📍</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="searchMaps('tripFrom')" title="Ver no Google Maps">📍</button>
         </div>
-        <div style="height:10px;"></div>
+        <div style="height:12px;"></div>
         <label>Destino / Save Point / Estalagem</label>
         <div style="display:flex; gap:8px;">
           <div class="autocomplete-wrap">
@@ -664,9 +741,9 @@
               style="margin-bottom:0;" />
             <div id="toSuggestions" class="suggestions-box"></div>
           </div>
-          <button type="button" class="btn-gray btn-sm" onclick="searchMaps('tripTo')" title="Ver no Google Maps">📍</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="searchMaps('tripTo')" title="Ver no Google Maps">📍</button>
         </div>
-        <div style="height:10px;"></div>
+        <div style="height:12px;"></div>
         <div class="grid-2">
           <div>
             <label>Tempo de viagem (automático)</label>
@@ -680,13 +757,13 @@
         <label>Entrada do Guia (dicas, notas ou info da estalagem)</label>
         <input type="text" id="tripNotes" placeholder="Ex.: Save Point / Estalagem com check-in às 15h" />
         <div class="grid-2">
-          <button type="button" class="btn-blue" onclick="previewMapsRoute()">🗺️ World Map & Rotas</button>
-          <button type="button" class="btn-green" onclick="promptSaveItinerary()">💾 Salvar Save Point</button>
+          <button type="button" class="btn-ghost" onclick="previewMapsRoute()">World Map & Rotas</button>
+          <button type="button" class="btn-primary" onclick="promptSaveItinerary()">Salvar Save Point</button>
         </div>
       </div>
 
       <div class="rpg-box">
-        <div class="card-title pixel-font">📜 Log do Dia</div>
+        <div class="card-title">Log do Dia</div>
         <div id="itineraryList"></div>
       </div>
     </section>
@@ -694,8 +771,8 @@
     <!-- SEPARADOR 4: INVENTÁRIO -->
     <section id="tab-listas" class="tab-section">
       <div class="rpg-box">
-        <div class="card-title pixel-font">🎒 Inventário</div>
-        <div class="towel-note">🧣 Lembrete do Guia: Não esquecer a toalha!</div>
+        <div class="card-title">Inventário</div>
+        <div class="towel-note">Lembrete do Guia: Não esquecer a toalha!</div>
         <div class="grid-2">
           <div>
             <label>Item / Equipamento</label>
@@ -722,25 +799,25 @@
             <input type="text" id="bagCost" placeholder="Ex.: 10 €" />
           </div>
         </div>
-        <button class="btn-red btn-full" onclick="addBagItem()">+ Guardar no Inventário</button>
+        <button class="btn-primary btn-full" onclick="addBagItem()">+ Guardar no Inventário</button>
       </div>
 
       <div class="rpg-box">
-        <div class="card-title pixel-font">✅ Estado do Inventário</div>
+        <div class="card-title">Estado do Inventário</div>
         <div id="bagsProgress"></div>
         <div class="filter-row" id="bagFilters">
           <button class="filter-chip active" onclick="setBagFilter('Todos', this)">Todos</button>
-          <button class="filter-chip" onclick="setBagFilter('Compras', this)">🛒 Compras</button>
-          <button class="filter-chip" onclick="setBagFilter('Malas', this)">🧳 Malas</button>
-          <button class="filter-chip" onclick="setBagFilter('Documentos', this)">📄 Documentos</button>
-          <button class="filter-chip" onclick="setBagFilter('Save Point', this)">🏨 Estalagem</button>
-          <button class="filter-chip" onclick="setBagFilter('Geral', this)">📌 Geral</button>
+          <button class="filter-chip" onclick="setBagFilter('Compras', this)">Compras</button>
+          <button class="filter-chip" onclick="setBagFilter('Malas', this)">Malas</button>
+          <button class="filter-chip" onclick="setBagFilter('Documentos', this)">Documentos</button>
+          <button class="filter-chip" onclick="setBagFilter('Save Point', this)">Estalagem</button>
+          <button class="filter-chip" onclick="setBagFilter('Geral', this)">Geral</button>
         </div>
         <div id="bagsList"></div>
       </div>
     </section>
 
-    <footer class="retro-footer pixel-font">
+    <footer class="retro-footer">
       PRESS START · Lembre-se da toalha · 42
     </footer>
   </main>
@@ -756,26 +833,27 @@
   <!-- Modal de Confirmação -->
   <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
-      <div class="card-title pixel-font" style="color:var(--snes-yellow);">💾 Confirmar Save?</div>
-      <div id="confirmMessage" style="font-size:0.9rem; line-height:1.5; color:#fff;"></div>
+      <div class="card-title" style="margin-bottom:10px;">Confirmar Save?</div>
+      <div id="confirmMessage" style="font-size:0.9rem; line-height:1.5; color:var(--text-secondary);"></div>
       <div class="modal-actions">
-        <button class="btn-gray" onclick="closeModal()">Cancelar</button>
-        <button class="btn-green" id="confirmBtn">Confirmar</button>
+        <button class="btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn-primary" id="confirmBtn">Confirmar</button>
       </div>
     </div>
   </div>
 
   <script>
-    const COLORS = ['#7c5cdb', '#d93829', '#2b59c3', '#2e9c4f', '#f2c12e', '#9b59b6'];
-    const STORAGE_KEY = 'guia_viagem_familias_v2'; // Mantém a mesma chave para preservar dados salvos!
+    /* As 4 cores clássicas SNES aplicadas apenas em pequenos badges/indicadores */
+    const COLORS = ['#2563EB', '#DC2626', '#16A34A', '#EAB308', '#5C52B5', '#475569'];
+    const STORAGE_KEY = 'guia_viagem_familias_v2';
     let bagFilter = 'Todos';
     let pendingAction = null;
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       currentFamilyId: 'cantero',
       families: [
-        { id: 'cantero', name: 'Família Cantero', color: '#7c5cdb' },
-        { id: 'mazzeto', name: 'Família Mazzeto', color: '#d93829' }
+        { id: 'cantero', name: 'Família Cantero', color: '#2563EB' },
+        { id: 'mazzeto', name: 'Família Mazzeto', color: '#DC2626' }
       ],
       ideas: [],
       itinerary: [],
@@ -871,7 +949,7 @@
       }
 
       searchTimers[inputId] = setTimeout(async () => {
-        box.innerHTML = '<div class="suggestion-item" style="color:var(--text-muted);">A rastrear coordenadas...</div>';
+        box.innerHTML = '<div class="suggestion-item" style="color:var(--text-secondary);">A rastrear coordenadas...</div>';
         box.classList.add('open');
         try {
           const res = await fetch(
@@ -879,7 +957,7 @@
           );
           const data = await res.json();
           if (!data.length) {
-            box.innerHTML = '<div class="suggestion-item" style="color:var(--text-muted);">Nenhuma coordenada encontrada.</div>';
+            box.innerHTML = '<div class="suggestion-item" style="color:var(--text-secondary);">Nenhuma coordenada encontrada.</div>';
             return;
           }
           box.innerHTML = data.map(place => `
@@ -888,7 +966,7 @@
             </div>
           `).join('');
         } catch {
-          box.innerHTML = '<div class="suggestion-item" style="color:var(--text-muted);">Erro ao pesquisar endereços.</div>';
+          box.innerHTML = '<div class="suggestion-item" style="color:var(--text-secondary);">Erro ao pesquisar endereços.</div>';
         }
       }, 400);
     }
@@ -1085,12 +1163,12 @@
       const date = document.getElementById('weatherDate').value;
       const box = document.getElementById('weatherResult');
       if (!city || !date) return alert('Informe a cidade e a data.');
-      box.innerHTML = '<p style="margin-top:8px; color:var(--text-muted);">A consultar satélite...</p>';
+      box.innerHTML = '<p style="margin-top:10px; font-size:0.86rem; color:var(--text-secondary);">A consultar satélite...</p>';
       try {
         const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=pt`);
         const geo = await geoRes.json();
         if (!geo.results || !geo.results.length) {
-          box.innerHTML = '<p style="margin-top:8px;">Cidade não encontrada.</p>';
+          box.innerHTML = '<p style="margin-top:10px; font-size:0.86rem; color:var(--text-secondary);">Cidade não encontrada.</p>';
           return;
         }
         const { latitude, longitude, name, country } = geo.results[0];
@@ -1099,10 +1177,10 @@
         if (w.daily && w.daily.time && w.daily.time.length) {
           box.innerHTML = `<div class="weather-pill">🌤️ ${name} (${country}) — ${date}: ${w.daily.temperature_2m_min[0]}°C a ${w.daily.temperature_2m_max[0]}°C • Chuva: ${w.daily.precipitation_probability_max[0] ?? 0}%</div>`;
         } else {
-          box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--text-muted);">Previsão exata disponível até 16 dias a partir de hoje.</p>';
+          box.innerHTML = '<p style="margin-top:10px; font-size:0.86rem; color:var(--text-secondary);">Previsão exata disponível até 16 dias a partir de hoje.</p>';
         }
       } catch {
-        box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--text-muted);">Erro ao consultar o clima.</p>';
+        box.innerHTML = '<p style="margin-top:10px; font-size:0.86rem; color:var(--text-secondary);">Erro ao consultar o clima.</p>';
       }
     }
 
@@ -1112,7 +1190,7 @@
       const pct = total ? Math.round((done / total) * 100) : 0;
 
       document.getElementById('bagsProgress').innerHTML = total ? `
-        <div class="vote-bar-wrap" style="margin-top:0; margin-bottom:12px;">
+        <div class="vote-bar-wrap" style="margin-top:0; margin-bottom:14px;">
           <div class="vote-bar-label"><span>Equipado</span><span>${done}/${total} (${pct}%)</span></div>
           <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${pct}%; background:var(--snes-green);"></div></div>
         </div>
@@ -1120,21 +1198,21 @@
 
       const filtered = bagFilter === 'Todos' ? state.bags : state.bags.filter(b => (b.category || 'Geral') === bagFilter);
       document.getElementById('bagsList').innerHTML = filtered.length === 0
-        ? '<p style="color:var(--text-muted); font-size:0.88rem;">Inventário vazio nesta categoria.</p>'
+        ? '<p style="color:var(--text-secondary); font-size:0.88rem;">Inventário vazio nesta categoria.</p>'
         : filtered.map(b => {
           const ownerLabel = b.owner === 'geral' ? 'Todos' : getFamilyById(b.owner).name;
           return `
             <div class="list-item ${b.done ? 'done' : ''}">
-              <label style="display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; text-transform:none; letter-spacing:0; color:#fff; font-size:0.9rem; flex:1;">
-                <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBag(${b.id})" style="width:18px; height:18px; margin:0;">
+              <label style="display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; text-transform:none; letter-spacing:0; color:var(--text-main); font-size:0.9rem; flex:1;">
+                <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBag(${b.id})" style="width:18px; height:18px; margin:0; accent-color:var(--accent);">
                 <span class="item-text">
                   <strong>${b.item}</strong>
-                  <span style="color:var(--text-muted); font-size:0.76rem;">
+                  <span style="color:var(--text-secondary); font-size:0.78rem; font-weight:500;">
                     • ${b.category || 'Geral'} (${ownerLabel})${b.cost ? ` · ${b.cost}` : ''}
                   </span>
                 </span>
               </label>
-              <button class="btn-gray btn-sm" onclick="removeBag(${b.id})">🗑️</button>
+              <button class="btn-ghost btn-sm" onclick="removeBag(${b.id})" title="Remover">🗑️</button>
             </div>
           `;
         }).join('');
@@ -1145,27 +1223,27 @@
       document.getElementById('familyStoryBar').innerHTML = state.families.map((f, idx) => `
         <button class="story-chip ${f.id === state.currentFamilyId ? 'active' : ''}"
           onclick="setCurrentFamily('${f.id}')">
-          <span class="chip-dot" style="background:${f.color};"></span>
+          <span class="chip-dot" style="background:${f.id === state.currentFamilyId ? '#FFFFFF' : f.color};"></span>
           <span>${getPlayerLabel(idx)}: ${f.name}</span>
         </button>
       `).join('');
 
-      // Lista Co-Op Party
+      // Lista Co-Op Party (Editar em estilo ghost discreto)
       document.getElementById('familiesList').innerHTML = state.families.map((f, idx) => `
         <div class="family-card">
-          <div style="display:flex; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:12px;">
             <div class="family-avatar" style="background:${f.color};">P${idx + 1}</div>
             <div>
-              <div style="font-size:0.68rem; color:var(--snes-yellow); font-weight:700; text-transform:uppercase;">${getPlayerLabel(idx)}</div>
-              <strong style="font-size:0.95rem;">${f.name}</strong>
+              <div class="player-tag">${getPlayerLabel(idx)}</div>
+              <strong style="font-size:0.95rem; color:var(--text-main);">${f.name}</strong>
             </div>
           </div>
-          <button class="btn-gray btn-sm" onclick="editFamily('${f.id}')">✏️ Editar</button>
+          <button class="btn-ghost btn-sm" onclick="editFamily('${f.id}')">✏️ Editar</button>
         </div>
       `).join('');
 
       // Select de dono no Inventário
-      document.getElementById('bagOwner').innerHTML = `<option value="geral">🌍 Todos os Players</option>` +
+      document.getElementById('bagOwner').innerHTML = `<option value="geral">Todos os Players</option>` +
         state.families.map((f, idx) => `<option value="${f.id}">${getPlayerLabel(idx)} — ${f.name}</option>`).join('');
 
       // Gráfico de aprovação
@@ -1174,12 +1252,12 @@
       const appPct = totalIdeas ? Math.round((approvedIdeas / totalIdeas) * 100) : 0;
       document.getElementById('ideasSummaryChart').innerHTML = totalIdeas ? `
         <div class="summary-chart-row">
-          <div class="donut" style="background: conic-gradient(var(--snes-green) ${appPct}%, #0d0f1a ${appPct}%);">
-            <div style="width:42px; height:42px; background:#171a2b; border-radius:50%; display:flex; align-items:center; justify-content:center;">${appPct}%</div>
+          <div class="donut" style="background: conic-gradient(var(--snes-green) ${appPct}%, #E5E7EB ${appPct}%);">
+            <div style="width:42px; height:42px; background:#F8FAFC; border-radius:50%; display:flex; align-items:center; justify-content:center;">${appPct}%</div>
           </div>
           <div>
-            <div style="font-weight:800; font-size:0.92rem;">${approvedIdeas} de ${totalIdeas} entradas aprovadas</div>
-            <div style="font-size:0.78rem; color:var(--text-muted);">Vota nas favoritas para promover a Save Point.</div>
+            <div style="font-weight:700; font-size:0.92rem; color:var(--text-main);">${approvedIdeas} de ${totalIdeas} entradas aprovadas</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Vota nas favoritas para promover a Save Point.</div>
           </div>
         </div>
       ` : '';
@@ -1187,7 +1265,7 @@
       // Lista de Ideias (Entradas do Guia)
       const totalFams = Math.max(1, state.families.length);
       document.getElementById('ideasList').innerHTML = totalIdeas === 0
-        ? '<p style="color:var(--text-muted); font-size:0.88rem;">Ainda sem entradas no Guia. Publica a primeira sugestão acima!</p>'
+        ? '<p style="color:var(--text-secondary); font-size:0.88rem;">Ainda sem entradas no Guia. Publica a primeira sugestão acima!</p>'
         : state.ideas.map(i => {
           const fam = getFamilyById(i.familyId);
           const votes = i.votes || [];
@@ -1197,12 +1275,12 @@
             <div class="idea-card">
               <div class="idea-header">
                 <div>
-                  <span class="badge" style="background:${fam.color}; color:#fff;">${fam.name}</span>
+                  <span class="badge" style="background:${fam.color}1A; color:${fam.color};">${fam.name}</span>
                   ${i.approved ? '<span class="badge badge-approved">★ Save Point</span>' : ''}
-                  <div style="font-weight:800; font-size:1rem; margin-top:6px;">${i.title}</div>
-                  ${i.desc ? `<div style="font-size:0.82rem; color:var(--text-muted); margin-top:3px;"><strong>Entrada do Guia:</strong> ${i.desc}</div>` : ''}
+                  <div style="font-weight:700; font-size:1rem; margin-top:6px; color:var(--text-main);">${i.title}</div>
+                  ${i.desc ? `<div style="font-size:0.84rem; color:var(--text-secondary); margin-top:3px;"><strong>Entrada do Guia:</strong> ${i.desc}</div>` : ''}
                 </div>
-                <button class="btn-gray btn-sm" onclick="removeIdea(${i.id})">🗑️</button>
+                <button class="btn-ghost btn-sm" onclick="removeIdea(${i.id})" title="Remover">🗑️</button>
               </div>
               <div class="vote-bar-wrap">
                 <div class="vote-bar-label">
@@ -1210,15 +1288,15 @@
                   <span>${votes.length}/${totalFams} votos (${votePct}%)</span>
                 </div>
                 <div class="vote-bar-track">
-                  <div class="vote-bar-fill" style="width:${votePct}%; background:${i.approved ? 'var(--snes-green)' : 'var(--snes-yellow)'};"></div>
+                  <div class="vote-bar-fill" style="width:${votePct}%; background:${i.approved ? 'var(--snes-green)' : 'var(--accent)'};"></div>
                 </div>
               </div>
               <div class="idea-actions">
-                <button class="btn-sm ${votedByMe ? 'btn-blue' : 'btn-gray'}" onclick="toggleVote(${i.id})">
+                <button class="btn-sm ${votedByMe ? 'btn-soft' : 'btn-ghost'}" onclick="toggleVote(${i.id})">
                   ${votedByMe ? '👍 Votado' : '👍 Votar'}
                 </button>
-                <button class="btn-sm btn-green" onclick="approveIdeaToRoute(${i.id})">
-                  ✅ ${i.approved ? 'Reenviar p/ Log' : 'Aprovar p/ Log do Dia'}
+                <button class="btn-sm btn-primary" onclick="approveIdeaToRoute(${i.id})">
+                  ${i.approved ? 'Reenviar p/ Log' : 'Aprovar p/ Log do Dia'}
                 </button>
               </div>
             </div>
@@ -1228,7 +1306,7 @@
       // Log do Dia agrupado por data (Nível 1, Nível 2...)
       const sorted = [...state.itinerary].sort((a,b) => a.startDate.localeCompare(b.startDate));
       if (sorted.length === 0) {
-        document.getElementById('itineraryList').innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum Save Point registado ainda.</p>';
+        document.getElementById('itineraryList').innerHTML = '<p style="color:var(--text-secondary); font-size:0.88rem;">Nenhum Save Point registado ainda.</p>';
       } else {
         const grouped = {};
         sorted.forEach(item => {
@@ -1239,9 +1317,9 @@
         const dates = Object.keys(grouped).sort();
         document.getElementById('itineraryList').innerHTML = dates.map((d, idx) => `
           <div class="level-block">
-            <div class="level-header pixel-font">
-              <span>★ NÍVEL ${idx + 1} · ${d}</span>
-              <span style="color:var(--snes-gray);">${grouped[d].length} Save Point(s)</span>
+            <div class="level-header">
+              <span>Nível ${idx + 1} · ${d}</span>
+              <span style="color:var(--text-secondary); font-size:0.78rem; font-weight:600;">${grouped[d].length} Save Point(s)</span>
             </div>
             ${grouped[d].map(i => {
               const fam = getFamilyById(i.familyId);
@@ -1249,21 +1327,21 @@
               return `
                 <div class="route-card" style="border-left-color:${fam.color};">
                   <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                    <span class="badge" style="background:${fam.color}; color:#fff;">${fam.name}</span>
-                    <button class="btn-gray btn-sm" onclick="removeItinerary(${i.id})">🗑️</button>
+                    <span class="badge" style="background:${fam.color}1A; color:${fam.color};">${fam.name}</span>
+                    <button class="btn-ghost btn-sm" onclick="removeItinerary(${i.id})" title="Remover">🗑️</button>
                   </div>
                   <div class="route-path">${i.from} → ${i.to}</div>
                   <div class="route-meta">
                     <span class="meta-pill">📅 ${i.startDate}${i.endDate && i.endDate !== i.startDate ? ' a ' + i.endDate : ''}</span>
                     <span class="meta-pill">⏱️ ${i.duration}</span>
-                    ${i.cost ? `<span class="meta-pill">💰 Créditos: ${i.cost}</span>` : ''}
+                    ${i.cost ? `<span class="meta-pill">Créditos: ${i.cost}</span>` : ''}
                   </div>
-                  ${i.notes ? `<div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;"><strong>Entrada do Guia:</strong> ${i.notes}</div>` : ''}
-                  <a class="btn-link btn-blue btn-sm" href="${mapsUrl}" target="_blank" rel="noopener">🗺️ World Map & Rotas (Google Maps)</a>
+                  ${i.notes ? `<div style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:10px;"><strong>Entrada do Guia:</strong> ${i.notes}</div>` : ''}
+                  <a class="btn-link btn-soft btn-sm" href="${mapsUrl}" target="_blank" rel="noopener">🗺️ World Map & Rotas (Google Maps)</a>
                 </div>
               `;
             }).join('')}
-            <div class="stage-clear pixel-font">STAGE CLEAR ★</div>
+            <div class="stage-clear-wrap"><span class="stage-clear">★ Stage Clear</span></div>
           </div>
         `).join('');
       }
