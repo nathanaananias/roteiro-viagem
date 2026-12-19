@@ -3,51 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Guia de Viagem — Famílias</title>
+  <title>Guia 42 — Não Entre em Pânico! · Edição Co-Op</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --ink: #1E293B;
-      --muted: #64748B;
-      --line: #E2E8F0;
-      --tram-yellow: #F5B82E;
-      --tile-blue: #1D6FA5;
-      --coral: #E05A47;
-      --emerald: #10B981;
-      --purple: #7C3AED;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --radius: 20px;
+      --bg-dark: #2b2d3c;
+      --bg-panel: #1f2233;
+      --bg-card: #24283d;
+      --border-light: #e0e0e0;
+      --border-inner: #5a6080;
+      --text-main: #f4f5f7;
+      --text-muted: #b4bacb;
+      /* Cores clássicas do comando SNES */
+      --snes-purple: #7c5cdb;
+      --snes-blue: #2b59c3;
+      --snes-red: #d93829;
+      --snes-yellow: #f2c12e;
+      --snes-green: #2e9c4f;
+      --snes-gray: #e0e0e0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
-      background-size: 22px 22px;
-      padding-bottom: 92px;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding-bottom: 100px;
       min-height: 100vh;
     }
 
-    /* Cabeçalho estilo App Social */
+    /* Fonte pixel art apenas para títulos, cabeçalhos e selos */
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.45;
+    }
+
+    /* Cabeçalho retro SNES */
     header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid var(--line);
-      padding: 12px 16px 10px;
+      background: var(--bg-panel);
+      border-bottom: 3px solid var(--border-light);
+      box-shadow: 0 4px 0 #121420;
+      padding: 14px 16px 12px;
       position: sticky;
       top: 0;
       z-index: 30;
     }
     .header-inner {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
     .brand-row {
@@ -55,26 +64,37 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    .brand {
+    .brand-title {
+      font-size: 1.05rem;
+      color: var(--snes-yellow);
+      text-shadow: 2px 2px 0 #000;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.3px;
     }
-    .doodle-strip {
-      display: flex;
-      align-items: center;
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--snes-gray);
+      margin-top: 4px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .snes-dots {
+      display: inline-flex;
       gap: 6px;
-      font-size: 1.15rem;
+      align-items: center;
+    }
+    .snes-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid #000;
     }
 
-    /* Seletor de família estilo Stories / Chips */
+    /* Barra de seleção de Player (Co-Op Party) */
     .story-bar {
       display: flex;
       gap: 8px;
@@ -87,82 +107,84 @@
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: #F1F5F9;
-      border: 2px solid transparent;
-      font-size: 0.85rem;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 4px;
+      background: #353952;
+      border: 2px solid #5a6080;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.1s;
     }
     .story-chip.active {
-      background: #FFFFFF;
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      transform: translateY(-1px);
+      background: #141726;
+      color: #fff;
+      border-color: var(--snes-yellow);
+      box-shadow: 0 2px 0 #000;
     }
     .chip-dot {
       width: 10px;
       height: 10px;
-      border-radius: 50%;
+      border-radius: 2px;
+      border: 1px solid #000;
     }
 
     /* Conteúdo Principal */
     main {
-      max-width: 760px;
+      max-width: 780px;
       margin: 18px auto;
       padding: 0 14px;
     }
 
-    .tab-section { display: none; animation: slideUp 0.25s ease; }
+    .tab-section { display: none; animation: fadeIn 0.2s ease; }
     .tab-section.active { display: block; }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Card Ilustrado */
-    .hero-card {
-      background: linear-gradient(135deg, #1D6FA5 0%, #15517A 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      overflow: hidden;
-    }
-    .hero-card h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
-      margin-bottom: 4px;
-    }
-    .hero-card p { font-size: 0.84rem; opacity: 0.9; line-height: 1.4; }
-    .hero-svg { width: 82px; height: 82px; flex-shrink: 0; }
-
-    /* Cartões */
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius);
+    /* Caixa de Diálogo estilo RPG SNES (Chrono Trigger / Final Fantasy) */
+    .rpg-box {
+      background: var(--bg-card);
+      border: 3px solid var(--border-light);
+      outline: 2px solid #0d0f1a;
+      box-shadow: inset 0 0 0 2px var(--border-inner), 0 6px 0 #121420;
+      border-radius: 6px;
       padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
     }
+    .rpg-hero {
+      background: linear-gradient(135deg, #2b59c3 0%, #7c5cdb 100%);
+      border: 3px solid var(--border-light);
+      outline: 2px solid #0d0f1a;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25), 0 6px 0 #121420;
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .rpg-hero h2 {
+      font-size: 0.9rem;
+      color: var(--snes-yellow);
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 8px;
+    }
+    .rpg-hero p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #fff;
+    }
+
     .card-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--snes-yellow);
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--ink);
+      flex-wrap: wrap;
     }
 
     /* Formulários */
@@ -171,89 +193,118 @@
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--snes-gray);
       margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
     input, select, textarea {
       width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 11px 12px;
+      border: 2px solid var(--border-inner);
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
       font-size: 0.94rem;
-      background: #F8FAFC;
-      color: var(--ink);
+      background: #141726;
+      color: #fff;
       margin-bottom: 12px;
-      transition: border-color 0.15s, background 0.15s;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--tile-blue);
-      background: #FFFFFF;
+      border-color: var(--snes-yellow);
     }
 
-    /* Botões (Lei de Fitts - alvos confortáveis) */
+    /* Botões estilo SNES */
     button, .btn-link {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-weight: 700;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 14px;
+      padding: 11px 15px;
+      border: 2px solid #000;
+      border-radius: 4px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      transition: transform 0.12s, opacity 0.15s;
+      box-shadow: 0 3px 0 #000;
+      transition: transform 0.08s;
     }
-    button:active, .btn-link:active { transform: scale(0.97); }
-    .btn-primary { background: var(--tile-blue); color: #fff; }
-    .btn-yellow { background: var(--tram-yellow); color: #1E293B; }
-    .btn-coral { background: var(--coral); color: #fff; }
-    .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-purple { background: var(--purple); color: #fff; }
-    .btn-soft { background: #F1F5F9; color: var(--ink); border: 1px solid var(--line); }
-    .btn-sm { padding: 8px 12px; font-size: 0.8rem; border-radius: 11px; }
+    button:active, .btn-link:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+
+    .btn-purple { background: var(--snes-purple); color: #fff; }
+    .btn-blue { background: var(--snes-blue); color: #fff; }
+    .btn-red { background: var(--snes-red); color: #fff; }
+    .btn-yellow { background: var(--snes-yellow); color: #141726; }
+    .btn-green { background: var(--snes-green); color: #fff; }
+    .btn-gray { background: #3b405c; color: #fff; border-color: var(--border-inner); }
+    .btn-sm { padding: 7px 11px; font-size: 0.78rem; }
     .btn-full { width: 100%; }
 
-    /* Famílias */
+    /* Lista Co-Op Party */
     .family-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: #F8FAFC;
-      border: 1.5px solid var(--line);
+      padding: 12px;
+      border-radius: 4px;
+      background: #171a2b;
+      border: 2px solid var(--border-inner);
       margin-bottom: 10px;
       gap: 10px;
     }
     .family-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      border: 2px solid #000;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       flex-shrink: 0;
     }
 
-    /* Cartão de Ideia com Votação e Gráfico */
+    /* Autocompletar Endereços */
+    .autocomplete-wrap { position: relative; flex: 1; }
+    .suggestions-box {
+      display: none;
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 0;
+      right: 0;
+      background: #141726;
+      border: 2px solid var(--snes-yellow);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      z-index: 60;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .suggestions-box.open { display: block; }
+    .suggestion-item {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border-inner);
+      cursor: pointer;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: var(--snes-blue); }
+
+    /* Ideias & Votação */
     .idea-card {
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 15px;
+      border: 2px solid var(--border-inner);
+      border-radius: 4px;
+      padding: 14px;
       margin-bottom: 12px;
-      background: #fff;
+      background: #171a2b;
     }
     .idea-header {
       display: flex;
@@ -266,110 +317,136 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.2);
       text-transform: uppercase;
     }
-    .badge-approved { background: #D1FAE5; color: #065F46; }
-    .vote-bar-wrap {
-      margin: 10px 0;
-    }
+    .badge-approved { background: var(--snes-green); color: #fff; }
+    .vote-bar-wrap { margin: 10px 0; }
     .vote-bar-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-muted);
       margin-bottom: 5px;
     }
     .vote-bar-track {
       height: 10px;
-      background: #E2E8F0;
-      border-radius: 999px;
+      background: #0d0f1a;
+      border: 1.5px solid var(--border-inner);
+      border-radius: 2px;
       overflow: hidden;
     }
     .vote-bar-fill {
       height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
-    .idea-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .idea-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
-    /* Cartão de Roteiro */
-    .route-card {
-      border: 1.5px solid var(--line);
-      border-left: 5px solid var(--tile-blue);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-      background: #fff;
+    /* Log do Dia / Níveis */
+    .level-block {
+      margin-bottom: 18px;
+      border: 2px dashed var(--border-inner);
+      border-radius: 6px;
+      padding: 12px;
+      background: rgba(16, 18, 30, 0.45);
     }
-    .route-path {
-      font-weight: 800;
-      font-size: 1rem;
-      margin: 6px 0;
+    .level-header {
+      font-size: 0.76rem;
+      color: var(--snes-yellow);
+      margin-bottom: 10px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
     }
+    .route-card {
+      border: 2px solid var(--border-inner);
+      border-left: 5px solid var(--snes-purple);
+      border-radius: 4px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #171a2b;
+    }
+    .route-path {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 6px 0;
+      color: #fff;
+    }
     .route-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
+      gap: 6px;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
     }
     .meta-pill {
-      background: #F1F5F9;
-      padding: 4px 10px;
-      border-radius: 999px;
+      background: #2b2d3c;
+      border: 1px solid var(--border-inner);
+      padding: 3px 8px;
+      border-radius: 3px;
+      color: var(--snes-gray);
       font-weight: 600;
-      color: var(--ink);
+    }
+    .stage-clear {
+      text-align: right;
+      margin-top: 8px;
+      font-size: 0.65rem;
+      color: var(--snes-green);
+      letter-spacing: 0.5px;
     }
 
-    /* Chips de Filtro nas Listas */
+    /* Inventário */
+    .towel-note {
+      background: #332c14;
+      border: 2px solid var(--snes-yellow);
+      color: var(--snes-yellow);
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
     .filter-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 12px;
       scrollbar-width: none;
     }
     .filter-chip {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #F1F5F9;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: #171a2b;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--muted);
-      border: none;
+      color: var(--text-muted);
+      border: 2px solid var(--border-inner);
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: none;
     }
-    .filter-chip.active { background: var(--ink); color: #fff; }
+    .filter-chip.active { background: var(--snes-purple); color: #fff; border-color: #fff; }
 
     .list-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1.5px solid var(--line);
+      padding: 11px 12px;
+      border-radius: 4px;
+      border: 2px solid var(--border-inner);
       margin-bottom: 8px;
-      background: #fff;
+      background: #171a2b;
     }
-    .list-item.done { opacity: 0.55; background: #F8FAFC; }
+    .list-item.done { opacity: 0.5; }
     .list-item.done .item-text { text-decoration: line-through; }
 
     /* Clima */
@@ -377,13 +454,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #FEF3C7;
-      color: #92400E;
+      background: #171a2b;
+      border: 2px solid var(--snes-yellow);
+      color: var(--snes-yellow);
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: 4px;
       font-weight: 700;
-      font-size: 0.88rem;
-      margin-top: 8px;
+      font-size: 0.86rem;
+      margin-top: 10px;
     }
 
     /* Gráfico Geral de Aprovação */
@@ -391,10 +469,10 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 12px 14px;
-      background: #F8FAFC;
-      border-radius: 14px;
-      border: 1px solid var(--line);
+      padding: 12px;
+      background: #171a2b;
+      border-radius: 4px;
+      border: 2px solid var(--border-inner);
       margin-bottom: 12px;
     }
     .donut {
@@ -406,46 +484,60 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.85rem;
-      color: var(--ink);
+      font-size: 0.8rem;
+      color: #fff;
+      border: 2px solid #000;
+    }
+
+    /* Rodapé Easter Egg */
+    .retro-footer {
+      text-align: center;
+      padding: 18px 10px 10px;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
     }
 
     /* Navegação Inferior Fixa */
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1.5px solid var(--line);
+      background: var(--bg-panel);
+      border-top: 3px solid var(--border-light);
       display: flex;
       justify-content: space-around;
       padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
       z-index: 40;
     }
     .nav-btn {
-      background: none;
-      color: var(--muted);
-      font-size: 0.72rem;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.7rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 7px 14px;
-      border-radius: 14px;
+      gap: 4px;
+      padding: 6px 10px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      box-shadow: none;
       flex: 1;
-      max-width: 110px;
+      max-width: 120px;
     }
-    .nav-btn span.icon { font-size: 1.25rem; }
-    .nav-btn.active { color: var(--tile-blue); background: #EBF5FB; }
+    .nav-btn span.icon { font-size: 1.2rem; }
+    .nav-btn.active {
+      color: var(--snes-yellow);
+      background: #2b2d3c;
+      border-color: var(--snes-yellow);
+    }
 
     /* Modal */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
+      background: rgba(10, 12, 22, 0.75);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -453,12 +545,14 @@
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
-      background: #fff;
-      border-radius: 22px;
-      padding: 22px;
-      max-width: 430px;
+      background: var(--bg-card);
+      border: 3px solid var(--border-light);
+      outline: 2px solid #000;
+      box-shadow: inset 0 0 0 2px var(--border-inner), 0 12px 0 #000;
+      border-radius: 6px;
+      padding: 20px;
+      max-width: 440px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
   </style>
@@ -468,14 +562,15 @@
   <header>
     <div class="header-inner">
       <div class="brand-row">
-        <div class="brand">
-          <span>🧭</span> Guia de Viagem
+        <div>
+          <div class="brand-title pixel-font">🚀 GUIA 42</div>
+          <div class="brand-sub">Não Entre em Pânico! · Edição Co-Op</div>
         </div>
-        <div class="doodle-strip" aria-hidden="true">
-          <span title="Elétrico">🚋</span>
-          <span title="Pontos turísticos">🏰</span>
-          <span title="Pontes e passeios">🌉</span>
-          <span title="Gastronomia">🥐</span>
+        <div class="snes-dots" aria-hidden="true">
+          <span class="snes-dot" style="background:var(--snes-blue);"></span>
+          <span class="snes-dot" style="background:var(--snes-yellow);"></span>
+          <span class="snes-dot" style="background:var(--snes-green);"></span>
+          <span class="snes-dot" style="background:var(--snes-red);"></span>
         </div>
       </div>
       <div class="story-bar" id="familyStoryBar"></div>
@@ -483,41 +578,27 @@
   </header>
 
   <main>
-    <!-- SEPARADOR 1: FAMÍLIAS & CLIMA -->
+    <!-- SEPARADOR 1: CO-OP PARTY & CLIMA -->
     <section id="tab-familias" class="tab-section active">
-      <div class="hero-card">
-        <div>
-          <h2>Prontos para explorar?</h2>
-          <p>Sugiram ideias, votem nos pontos favoritos e montem o roteiro juntos com o Google Maps.</p>
-        </div>
-        <!-- Ilustração vetorial inspirada em eléctrico/bússola -->
-        <svg class="hero-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="50" r="44" fill="#F5B82E" fill-opacity="0.22"/>
-          <rect x="24" y="28" width="52" height="44" rx="10" fill="#F5B82E" stroke="#1E293B" stroke-width="3.5"/>
-          <rect x="30" y="36" width="17" height="16" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.5"/>
-          <rect x="53" y="36" width="17" height="16" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.5"/>
-          <rect x="24" y="57" width="52" height="6" fill="#FFFFFF"/>
-          <circle cx="38" cy="72" r="4" fill="#1E293B"/>
-          <circle cx="62" cy="72" r="4" fill="#1E293B"/>
-          <path d="M40 28L50 16L60 28" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="42" y1="16" x2="58" y2="16" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+      <div class="rpg-hero">
+        <h2 class="pixel-font">Não Entre em Pânico!</h2>
+        <p>Reúne o teu esquadrão Co-Op, vota nos próximos Save Points e ativa o Salto de Improbabilidade para traçar a rota no mapa.</p>
       </div>
 
-      <div class="card">
-        <div class="card-title">👨‍👩‍👧‍👦 Famílias na Viagem</div>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">🎮 Co-Op Party</div>
         <div id="familiesList"></div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
-          <input type="text" id="newFamilyName" placeholder="Ex.: Família Silva" style="margin-bottom: 0;" />
-          <button class="btn-purple" onclick="addFamily()">+ Adicionar</button>
+          <input type="text" id="newFamilyName" placeholder="Ex.: Família Silva (novo Player)" style="margin-bottom: 0;" />
+          <button class="btn-purple" onclick="addFamily()">+ Add</button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">🌤️ Previsão do Tempo no Destino</div>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">🌤️ Sensor Atmosférico</div>
         <div class="grid-2">
           <div>
-            <label>Cidade</label>
+            <label>Cidade / Setor</label>
             <input type="text" id="weatherCity" placeholder="Ex.: Lisboa, Porto, Viena..." />
           </div>
           <div>
@@ -525,33 +606,33 @@
             <input type="date" id="weatherDate" />
           </div>
         </div>
-        <button class="btn-yellow btn-full" onclick="checkWeather()">Consultar Clima</button>
+        <button class="btn-yellow btn-full" onclick="checkWeather()">Consultar Previsão</button>
         <div id="weatherResult"></div>
       </div>
     </section>
 
-    <!-- SEPARADOR 2: IDEIAS & VOTAÇÃO (AGORA ANTES DO ROTEIRO) -->
+    <!-- SEPARADOR 2: IDEIAS & VOTAÇÃO -->
     <section id="tab-ideias" class="tab-section">
-      <div class="card">
-        <div class="card-title">💡 Sugerir um Sítio ou Passeio</div>
-        <label>Nome do local ou atração</label>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">📡 Nova Entrada do Guia</div>
+        <label>Nome do local, atração ou estalagem</label>
         <input type="text" id="ideaTitle" placeholder="Ex.: Torre de Belém, Elétrico 28..." />
-        <label>Por que vale a pena? (opcional)</label>
-        <input type="text" id="ideaDesc" placeholder="Ex.: Vista incrível e ótimo para fotos" />
-        <button class="btn-yellow btn-full" onclick="addIdea()">+ Publicar Ideia</button>
+        <label>Entrada do Guia (notas / por que ir?)</label>
+        <input type="text" id="ideaDesc" placeholder="Ex.: Ótimo Save Point para fotos" />
+        <button class="btn-yellow btn-full" onclick="addIdea()">+ Publicar Sugestão</button>
       </div>
 
-      <div class="card">
-        <div class="card-title">📊 Votação e Aprovação</div>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">📊 Votação da Party</div>
         <div id="ideasSummaryChart"></div>
         <div id="ideasList"></div>
       </div>
     </section>
 
-    <!-- SEPARADOR 3: ROTEIRO COM GOOGLE MAPS -->
+    <!-- SEPARADOR 3: SALTO DE IMPROBABILIDADE (MAPS) & LOG DO DIA -->
     <section id="tab-roteiro" class="tab-section">
-      <div class="card">
-        <div class="card-title">🗺️ Planejar Dia & Rota (Google Maps)</div>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">🌀 Salto de Improbabilidade (Maps)</div>
         <div class="grid-2">
           <div>
             <label>Data de ida</label>
@@ -562,104 +643,139 @@
             <input type="date" id="tripEndDate" />
           </div>
         </div>
-        <label>Local de saída</label>
+        <label>Local de saída (Save Point inicial)</label>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="tripFrom" placeholder="Ex.: Estação de Coimbra-B ou Hotel" style="margin-bottom:0;" />
-          <button type="button" class="btn-soft btn-sm" onclick="searchMaps('tripFrom')" title="Pesquisar no Google Maps">📍</button>
+          <div class="autocomplete-wrap">
+            <input type="text" id="tripFrom" autocomplete="off"
+              placeholder="Comece a escrever o endereço..."
+              oninput="searchAddressSuggestions('tripFrom', 'fromSuggestions')"
+              style="margin-bottom:0;" />
+            <div id="fromSuggestions" class="suggestions-box"></div>
+          </div>
+          <button type="button" class="btn-gray btn-sm" onclick="searchMaps('tripFrom')" title="Ver no Google Maps">📍</button>
         </div>
         <div style="height:10px;"></div>
-        <label>Destino</label>
+        <label>Destino / Save Point / Estalagem</label>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="tripTo" placeholder="Ex.: Torre de Belém, Lisboa" style="margin-bottom:0;" />
-          <button type="button" class="btn-soft btn-sm" onclick="searchMaps('tripTo')" title="Pesquisar no Google Maps">📍</button>
+          <div class="autocomplete-wrap">
+            <input type="text" id="tripTo" autocomplete="off"
+              placeholder="Comece a escrever o destino..."
+              oninput="searchAddressSuggestions('tripTo', 'toSuggestions')"
+              style="margin-bottom:0;" />
+            <div id="toSuggestions" class="suggestions-box"></div>
+          </div>
+          <button type="button" class="btn-gray btn-sm" onclick="searchMaps('tripTo')" title="Ver no Google Maps">📍</button>
         </div>
         <div style="height:10px;"></div>
-        <label>Tempo de viagem (opcional — ou veja no Maps)</label>
-        <input type="text" id="tripDuration" placeholder="Ex.: calculado no Google Maps" />
-        <label>Notas (opcional)</label>
-        <input type="text" id="tripNotes" placeholder="Ex.: Levar casacos, comprar bilhete online" />
         <div class="grid-2">
-          <button type="button" class="btn-soft" onclick="previewMapsRoute()">🧭 Ver Rota e Tempo no Maps</button>
-          <button type="button" class="btn-primary" onclick="promptSaveItinerary()">Salvar no Roteiro</button>
+          <div>
+            <label>Tempo de viagem (automático)</label>
+            <input type="text" id="tripDuration" placeholder="Ex.: calculado ao selecionar" />
+          </div>
+          <div>
+            <label>Créditos (custo estimado €)</label>
+            <input type="text" id="tripCost" placeholder="Ex.: 25 €" />
+          </div>
+        </div>
+        <label>Entrada do Guia (dicas, notas ou info da estalagem)</label>
+        <input type="text" id="tripNotes" placeholder="Ex.: Save Point / Estalagem com check-in às 15h" />
+        <div class="grid-2">
+          <button type="button" class="btn-blue" onclick="previewMapsRoute()">🗺️ World Map & Rotas</button>
+          <button type="button" class="btn-green" onclick="promptSaveItinerary()">💾 Salvar Save Point</button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">📅 Roteiro Confirmado</div>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">📜 Log do Dia</div>
         <div id="itineraryList"></div>
       </div>
     </section>
 
-    <!-- SEPARADOR 4: COMPRAS & LISTAS -->
+    <!-- SEPARADOR 4: INVENTÁRIO -->
     <section id="tab-listas" class="tab-section">
-      <div class="card">
-        <div class="card-title">🛍️ Compras & Listas</div>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">🎒 Inventário</div>
+        <div class="towel-note">🧣 Lembrete do Guia: Não esquecer a toalha!</div>
         <div class="grid-2">
           <div>
-            <label>Item</label>
-            <input type="text" id="bagItem" placeholder="Ex.: Água, snacks, bilhetes, adaptador..." />
+            <label>Item / Equipamento</label>
+            <input type="text" id="bagItem" placeholder="Ex.: Toalha, adaptador, snacks..." />
           </div>
           <div>
             <label>Categoria</label>
             <select id="bagCategory">
               <option value="Compras">🛒 Compras</option>
-              <option value="Malas">🧳 Malas</option>
+              <option value="Malas">🧳 Equipamento / Malas</option>
               <option value="Documentos">📄 Documentos</option>
+              <option value="Save Point">🏨 Save Point / Estalagem</option>
               <option value="Geral">📌 Geral</option>
             </select>
           </div>
         </div>
-        <label>Responsável / Família</label>
-        <select id="bagOwner"></select>
-        <button class="btn-coral btn-full" onclick="addBagItem()">+ Adicionar à Lista</button>
+        <div class="grid-2">
+          <div>
+            <label>Player / Responsável</label>
+            <select id="bagOwner"></select>
+          </div>
+          <div>
+            <label>Créditos (opcional)</label>
+            <input type="text" id="bagCost" placeholder="Ex.: 10 €" />
+          </div>
+        </div>
+        <button class="btn-red btn-full" onclick="addBagItem()">+ Guardar no Inventário</button>
       </div>
 
-      <div class="card">
-        <div class="card-title">✅ Progresso da Lista</div>
+      <div class="rpg-box">
+        <div class="card-title pixel-font">✅ Estado do Inventário</div>
         <div id="bagsProgress"></div>
         <div class="filter-row" id="bagFilters">
           <button class="filter-chip active" onclick="setBagFilter('Todos', this)">Todos</button>
           <button class="filter-chip" onclick="setBagFilter('Compras', this)">🛒 Compras</button>
           <button class="filter-chip" onclick="setBagFilter('Malas', this)">🧳 Malas</button>
           <button class="filter-chip" onclick="setBagFilter('Documentos', this)">📄 Documentos</button>
+          <button class="filter-chip" onclick="setBagFilter('Save Point', this)">🏨 Estalagem</button>
           <button class="filter-chip" onclick="setBagFilter('Geral', this)">📌 Geral</button>
         </div>
         <div id="bagsList"></div>
       </div>
     </section>
+
+    <footer class="retro-footer pixel-font">
+      PRESS START · Lembre-se da toalha · 42
+    </footer>
   </main>
 
   <!-- Navegação Inferior -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('familias', this)"><span class="icon">🏰</span>Famílias</button>
-    <button class="nav-btn" onclick="switchTab('ideias', this)"><span class="icon">💡</span>Ideias</button>
-    <button class="nav-btn" onclick="switchTab('roteiro', this)"><span class="icon">🗺️</span>Roteiro</button>
-    <button class="nav-btn" onclick="switchTab('listas', this)"><span class="icon">🛍️</span>Listas</button>
+    <button class="nav-btn active" onclick="switchTab('familias', this)"><span class="icon">🎮</span>Party</button>
+    <button class="nav-btn" onclick="switchTab('ideias', this)"><span class="icon">📡</span>Guia</button>
+    <button class="nav-btn" onclick="switchTab('roteiro', this)"><span class="icon">🌀</span>Log</button>
+    <button class="nav-btn" onclick="switchTab('listas', this)"><span class="icon">🎒</span>Inventário</button>
   </nav>
 
   <!-- Modal de Confirmação -->
   <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
-      <div class="card-title" style="color:var(--tile-blue);">✅ Confirmar Opção</div>
-      <div id="confirmMessage" style="font-size:0.92rem; line-height:1.5; color:var(--ink);"></div>
+      <div class="card-title pixel-font" style="color:var(--snes-yellow);">💾 Confirmar Save?</div>
+      <div id="confirmMessage" style="font-size:0.9rem; line-height:1.5; color:#fff;"></div>
       <div class="modal-actions">
-        <button class="btn-soft" onclick="closeModal()">Cancelar</button>
-        <button class="btn-primary" id="confirmBtn">Confirmar</button>
+        <button class="btn-gray" onclick="closeModal()">Cancelar</button>
+        <button class="btn-green" id="confirmBtn">Confirmar</button>
       </div>
     </div>
   </div>
 
   <script>
-    const COLORS = ['#1D6FA5', '#E05A47', '#7C3AED', '#10B981', '#F59E0B', '#EC4899'];
-    const STORAGE_KEY = 'guia_viagem_familias_v2';
+    const COLORS = ['#7c5cdb', '#d93829', '#2b59c3', '#2e9c4f', '#f2c12e', '#9b59b6'];
+    const STORAGE_KEY = 'guia_viagem_familias_v2'; // Mantém a mesma chave para preservar dados salvos!
     let bagFilter = 'Todos';
     let pendingAction = null;
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       currentFamilyId: 'cantero',
       families: [
-        { id: 'cantero', name: 'Família Cantero', color: '#1D6FA5' },
-        { id: 'mazzeto', name: 'Família Mazzeto', color: '#E05A47' }
+        { id: 'cantero', name: 'Família Cantero', color: '#7c5cdb' },
+        { id: 'mazzeto', name: 'Família Mazzeto', color: '#d93829' }
       ],
       ideas: [],
       itinerary: [],
@@ -703,6 +819,10 @@
       return state.families.find(f => f.id === id) || state.families[0];
     }
 
+    function getPlayerLabel(index) {
+      return `Player ${index + 1}`;
+    }
+
     function setCurrentFamily(id) {
       state.currentFamilyId = id;
       saveState();
@@ -711,7 +831,7 @@
     function addFamily() {
       const input = document.getElementById('newFamilyName');
       const name = input.value.trim();
-      if (!name) return alert('Escreva o nome ou apelido da família.');
+      if (!name) return alert('Escreva o nome ou apelido do novo Player.');
       state.families.push({
         id: 'fam_' + Date.now(),
         name,
@@ -723,7 +843,7 @@
 
     function editFamily(id) {
       const fam = getFamilyById(id);
-      const novo = prompt('Alterar apelido da família:', fam.name);
+      const novo = prompt('Alterar apelido na Co-Op Party:', fam.name);
       if (novo && novo.trim()) {
         openConfirmModal(`Alterar <strong>${fam.name}</strong> para <strong>${novo.trim()}</strong>?`, () => {
           fam.name = novo.trim();
@@ -731,6 +851,90 @@
         });
       }
     }
+
+    /* AUTOCOMPLETAR ENDEREÇOS + OSRM */
+    const selectedCoords = { tripFrom: null, tripTo: null };
+    const searchTimers = {};
+
+    function searchAddressSuggestions(inputId, boxId) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      const query = input.value.trim();
+
+      selectedCoords[inputId] = null;
+      clearTimeout(searchTimers[inputId]);
+
+      if (query.length < 3) {
+        box.classList.remove('open');
+        box.innerHTML = '';
+        return;
+      }
+
+      searchTimers[inputId] = setTimeout(async () => {
+        box.innerHTML = '<div class="suggestion-item" style="color:var(--text-muted);">A rastrear coordenadas...</div>';
+        box.classList.add('open');
+        try {
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=pt&q=${encodeURIComponent(query)}`
+          );
+          const data = await res.json();
+          if (!data.length) {
+            box.innerHTML = '<div class="suggestion-item" style="color:var(--text-muted);">Nenhuma coordenada encontrada.</div>';
+            return;
+          }
+          box.innerHTML = data.map(place => `
+            <div class="suggestion-item" onclick="selectAddress('${inputId}', '${boxId}', ${place.lat}, ${place.lon}, '${place.display_name.replace(/'/g, "\\'")}')">
+              📍 ${place.display_name}
+            </div>
+          `).join('');
+        } catch {
+          box.innerHTML = '<div class="suggestion-item" style="color:var(--text-muted);">Erro ao pesquisar endereços.</div>';
+        }
+      }, 400);
+    }
+
+    function selectAddress(inputId, boxId, lat, lon, fullName) {
+      document.getElementById(inputId).value = fullName;
+      const box = document.getElementById(boxId);
+      box.classList.remove('open');
+      box.innerHTML = '';
+      selectedCoords[inputId] = { lat, lon };
+
+      if (selectedCoords.tripFrom && selectedCoords.tripTo) {
+        calculateAutoRouteTime();
+      }
+    }
+
+    async function calculateAutoRouteTime() {
+      const from = selectedCoords.tripFrom;
+      const to = selectedCoords.tripTo;
+      const durationInput = document.getElementById('tripDuration');
+      durationInput.value = 'A calcular Salto de Improbabilidade...';
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${from.lon},${from.lat};${to.lon},${to.lat}?overview=false`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.routes && data.routes.length) {
+          const mins = Math.round(data.routes[0].duration / 60);
+          const km = (data.routes[0].distance / 1000).toFixed(1);
+          const h = Math.floor(mins / 60);
+          const m = mins % 60;
+          const tempoTxt = h > 0 ? `${h}h ${m}min` : `${mins} min`;
+          durationInput.value = `${tempoTxt} de carro (${km} km)`;
+        } else {
+          durationInput.value = 'Ver no World Map';
+        }
+      } catch {
+        durationInput.value = 'Ver no World Map';
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.autocomplete-wrap')) {
+        document.querySelectorAll('.suggestions-box').forEach(b => b.classList.remove('open'));
+      }
+    });
 
     /* GOOGLE MAPS */
     function searchMaps(inputId) {
@@ -754,7 +958,7 @@
     function addIdea() {
       const title = document.getElementById('ideaTitle').value.trim();
       const desc = document.getElementById('ideaDesc').value.trim();
-      if (!title) return alert('Escreva o nome do sítio ou passeio.');
+      if (!title) return alert('Escreva o nome do sítio ou estalagem.');
       state.ideas.push({
         id: Date.now(),
         title, desc,
@@ -783,7 +987,7 @@
     function approveIdeaToRoute(ideaId) {
       const idea = state.ideas.find(i => i.id === ideaId);
       if (!idea) return;
-      openConfirmModal(`Aprovar <strong>${idea.title}</strong> e enviar para o Roteiro?`, () => {
+      openConfirmModal(`Aprovar <strong>${idea.title}</strong> e enviar para o Log do Dia?`, () => {
         idea.approved = true;
         document.getElementById('tripTo').value = idea.title;
         document.getElementById('tripNotes').value = idea.desc || '';
@@ -793,19 +997,20 @@
     }
 
     function removeIdea(ideaId) {
-      openConfirmModal('Remover esta ideia?', () => {
+      openConfirmModal('Apagar esta entrada do Guia?', () => {
         state.ideas = state.ideas.filter(i => i.id !== ideaId);
         saveState();
       });
     }
 
-    /* ROTEIRO */
+    /* LOG DO DIA / SAVE POINTS */
     function promptSaveItinerary() {
       const startDate = document.getElementById('tripStartDate').value;
       const endDate = document.getElementById('tripEndDate').value || startDate;
       const from = document.getElementById('tripFrom').value.trim();
       const to = document.getElementById('tripTo').value.trim();
-      const duration = document.getElementById('tripDuration').value.trim() || 'Ver no Google Maps';
+      const duration = document.getElementById('tripDuration').value.trim() || 'Ver no World Map';
+      const cost = document.getElementById('tripCost').value.trim();
       const notes = document.getElementById('tripNotes').value.trim();
 
       if (!startDate || !from || !to) {
@@ -817,30 +1022,34 @@
         <strong>Datas:</strong> ${startDate}${endDate !== startDate ? ' até ' + endDate : ''}<br>
         <strong>Trajeto:</strong> ${from} → ${to}<br>
         <strong>Tempo:</strong> ${duration}<br>
+        ${cost ? `<strong>Créditos:</strong> ${cost}<br>` : ''}
         <strong>Por:</strong> ${fam.name}
       `;
       openConfirmModal(msg, () => {
         state.itinerary.push({
           id: Date.now(),
-          startDate, endDate, from, to, duration, notes,
+          startDate, endDate, from, to, duration, cost, notes,
           familyId: fam.id
         });
         document.getElementById('tripFrom').value = '';
         document.getElementById('tripTo').value = '';
         document.getElementById('tripDuration').value = '';
+        document.getElementById('tripCost').value = '';
         document.getElementById('tripNotes').value = '';
+        selectedCoords.tripFrom = null;
+        selectedCoords.tripTo = null;
         saveState();
       });
     }
 
     function removeItinerary(id) {
-      openConfirmModal('Remover este trajeto do roteiro?', () => {
+      openConfirmModal('Remover este Save Point do Log do Dia?', () => {
         state.itinerary = state.itinerary.filter(i => i.id !== id);
         saveState();
       });
     }
 
-    /* COMPRAS & LISTAS */
+    /* INVENTÁRIO */
     function setBagFilter(cat, btn) {
       bagFilter = cat;
       document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
@@ -852,9 +1061,11 @@
       const item = document.getElementById('bagItem').value.trim();
       const category = document.getElementById('bagCategory').value;
       const owner = document.getElementById('bagOwner').value;
-      if (!item) return alert('Escreva o item.');
-      state.bags.push({ id: Date.now(), item, category, owner, done: false });
+      const cost = document.getElementById('bagCost').value.trim();
+      if (!item) return alert('Escreva o item para guardar no Inventário.');
+      state.bags.push({ id: Date.now(), item, category, owner, cost, done: false });
       document.getElementById('bagItem').value = '';
+      document.getElementById('bagCost').value = '';
       saveState();
     }
 
@@ -868,13 +1079,13 @@
       saveState();
     }
 
-    /* CLIMA */
+    /* SENSOR ATMOSFÉRICO (CLIMA) */
     async function checkWeather() {
       const city = document.getElementById('weatherCity').value.trim();
       const date = document.getElementById('weatherDate').value;
       const box = document.getElementById('weatherResult');
       if (!city || !date) return alert('Informe a cidade e a data.');
-      box.innerHTML = '<p style="margin-top:8px; color:var(--muted);">A consultar...</p>';
+      box.innerHTML = '<p style="margin-top:8px; color:var(--text-muted);">A consultar satélite...</p>';
       try {
         const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=pt`);
         const geo = await geoRes.json();
@@ -888,10 +1099,10 @@
         if (w.daily && w.daily.time && w.daily.time.length) {
           box.innerHTML = `<div class="weather-pill">🌤️ ${name} (${country}) — ${date}: ${w.daily.temperature_2m_min[0]}°C a ${w.daily.temperature_2m_max[0]}°C • Chuva: ${w.daily.precipitation_probability_max[0] ?? 0}%</div>`;
         } else {
-          box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--muted);">Previsão exata disponível até 16 dias a partir de hoje.</p>';
+          box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--text-muted);">Previsão exata disponível até 16 dias a partir de hoje.</p>';
         }
       } catch {
-        box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--muted);">Erro ao consultar o clima.</p>';
+        box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--text-muted);">Erro ao consultar o clima.</p>';
       }
     }
 
@@ -902,73 +1113,81 @@
 
       document.getElementById('bagsProgress').innerHTML = total ? `
         <div class="vote-bar-wrap" style="margin-top:0; margin-bottom:12px;">
-          <div class="vote-bar-label"><span>Concluído</span><span>${done}/${total} (${pct}%)</span></div>
-          <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${pct}%; background:var(--emerald);"></div></div>
+          <div class="vote-bar-label"><span>Equipado</span><span>${done}/${total} (${pct}%)</span></div>
+          <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${pct}%; background:var(--snes-green);"></div></div>
         </div>
       ` : '';
 
       const filtered = bagFilter === 'Todos' ? state.bags : state.bags.filter(b => (b.category || 'Geral') === bagFilter);
       document.getElementById('bagsList').innerHTML = filtered.length === 0
-        ? '<p style="color:var(--muted); font-size:0.9rem;">Nenhum item nesta lista ainda.</p>'
+        ? '<p style="color:var(--text-muted); font-size:0.88rem;">Inventário vazio nesta categoria.</p>'
         : filtered.map(b => {
-          const ownerLabel = b.owner === 'geral' ? 'Todas' : getFamilyById(b.owner).name;
+          const ownerLabel = b.owner === 'geral' ? 'Todos' : getFamilyById(b.owner).name;
           return `
             <div class="list-item ${b.done ? 'done' : ''}">
-              <label style="display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; text-transform:none; letter-spacing:0; color:var(--ink); font-size:0.92rem; flex:1;">
+              <label style="display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; text-transform:none; letter-spacing:0; color:#fff; font-size:0.9rem; flex:1;">
                 <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBag(${b.id})" style="width:18px; height:18px; margin:0;">
-                <span class="item-text"><strong>${b.item}</strong> <span style="color:var(--muted); font-size:0.78rem;">• ${b.category || 'Geral'} (${ownerLabel})</span></span>
+                <span class="item-text">
+                  <strong>${b.item}</strong>
+                  <span style="color:var(--text-muted); font-size:0.76rem;">
+                    • ${b.category || 'Geral'} (${ownerLabel})${b.cost ? ` · ${b.cost}` : ''}
+                  </span>
+                </span>
               </label>
-              <button class="btn-soft btn-sm" onclick="removeBag(${b.id})">🗑️</button>
+              <button class="btn-gray btn-sm" onclick="removeBag(${b.id})">🗑️</button>
             </div>
           `;
         }).join('');
     }
 
     function renderAll() {
-      // Story chips no topo
-      document.getElementById('familyStoryBar').innerHTML = state.families.map(f => `
+      // Chips de Player no topo
+      document.getElementById('familyStoryBar').innerHTML = state.families.map((f, idx) => `
         <button class="story-chip ${f.id === state.currentFamilyId ? 'active' : ''}"
-          style="${f.id === state.currentFamilyId ? `border-color:${f.color};` : ''}"
           onclick="setCurrentFamily('${f.id}')">
-          <span class="chip-dot" style="background:${f.color};"></span>${f.name}
+          <span class="chip-dot" style="background:${f.color};"></span>
+          <span>${getPlayerLabel(idx)}: ${f.name}</span>
         </button>
       `).join('');
 
-      // Lista de famílias
-      document.getElementById('familiesList').innerHTML = state.families.map(f => `
+      // Lista Co-Op Party
+      document.getElementById('familiesList').innerHTML = state.families.map((f, idx) => `
         <div class="family-card">
           <div style="display:flex; align-items:center; gap:10px;">
-            <div class="family-avatar" style="background:${f.color};">${f.name.replace(/família\s*/i,'').charAt(0).toUpperCase() || 'F'}</div>
-            <strong>${f.name}</strong>
+            <div class="family-avatar" style="background:${f.color};">P${idx + 1}</div>
+            <div>
+              <div style="font-size:0.68rem; color:var(--snes-yellow); font-weight:700; text-transform:uppercase;">${getPlayerLabel(idx)}</div>
+              <strong style="font-size:0.95rem;">${f.name}</strong>
+            </div>
           </div>
-          <button class="btn-soft btn-sm" onclick="editFamily('${f.id}')">✏️ Editar</button>
+          <button class="btn-gray btn-sm" onclick="editFamily('${f.id}')">✏️ Editar</button>
         </div>
       `).join('');
 
-      // Select de dono da lista
-      document.getElementById('bagOwner').innerHTML = `<option value="geral">🌍 Geral (Todas)</option>` +
-        state.families.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+      // Select de dono no Inventário
+      document.getElementById('bagOwner').innerHTML = `<option value="geral">🌍 Todos os Players</option>` +
+        state.families.map((f, idx) => `<option value="${f.id}">${getPlayerLabel(idx)} — ${f.name}</option>`).join('');
 
-      // Gráfico de aprovação nas ideias
+      // Gráfico de aprovação
       const totalIdeas = state.ideas.length;
       const approvedIdeas = state.ideas.filter(i => i.approved).length;
       const appPct = totalIdeas ? Math.round((approvedIdeas / totalIdeas) * 100) : 0;
       document.getElementById('ideasSummaryChart').innerHTML = totalIdeas ? `
         <div class="summary-chart-row">
-          <div class="donut" style="background: conic-gradient(var(--emerald) ${appPct}%, #E2E8F0 ${appPct}%);">
-            <div style="width:42px; height:42px; background:#F8FAFC; border-radius:50%; display:flex; align-items:center; justify-content:center;">${appPct}%</div>
+          <div class="donut" style="background: conic-gradient(var(--snes-green) ${appPct}%, #0d0f1a ${appPct}%);">
+            <div style="width:42px; height:42px; background:#171a2b; border-radius:50%; display:flex; align-items:center; justify-content:center;">${appPct}%</div>
           </div>
           <div>
-            <div style="font-weight:800; font-size:0.95rem;">${approvedIdeas} de ${totalIdeas} ideias aprovadas</div>
-            <div style="font-size:0.8rem; color:var(--muted);">Vote nas opções favoritas e aprove para enviar ao roteiro.</div>
+            <div style="font-weight:800; font-size:0.92rem;">${approvedIdeas} de ${totalIdeas} entradas aprovadas</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Vota nas favoritas para promover a Save Point.</div>
           </div>
         </div>
       ` : '';
 
-      // Lista de Ideias
+      // Lista de Ideias (Entradas do Guia)
       const totalFams = Math.max(1, state.families.length);
       document.getElementById('ideasList').innerHTML = totalIdeas === 0
-        ? '<p style="color:var(--muted); font-size:0.9rem;">Ainda sem ideias. Publique o primeiro sítio acima!</p>'
+        ? '<p style="color:var(--text-muted); font-size:0.88rem;">Ainda sem entradas no Guia. Publica a primeira sugestão acima!</p>'
         : state.ideas.map(i => {
           const fam = getFamilyById(i.familyId);
           const votes = i.votes || [];
@@ -978,57 +1197,76 @@
             <div class="idea-card">
               <div class="idea-header">
                 <div>
-                  <span class="badge" style="background:${fam.color}18; color:${fam.color};">${fam.name}</span>
-                  ${i.approved ? '<span class="badge badge-approved">✓ No Roteiro</span>' : ''}
-                  <div style="font-weight:800; font-size:1.05rem; margin-top:6px;">${i.title}</div>
-                  ${i.desc ? `<div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">${i.desc}</div>` : ''}
+                  <span class="badge" style="background:${fam.color}; color:#fff;">${fam.name}</span>
+                  ${i.approved ? '<span class="badge badge-approved">★ Save Point</span>' : ''}
+                  <div style="font-weight:800; font-size:1rem; margin-top:6px;">${i.title}</div>
+                  ${i.desc ? `<div style="font-size:0.82rem; color:var(--text-muted); margin-top:3px;"><strong>Entrada do Guia:</strong> ${i.desc}</div>` : ''}
                 </div>
-                <button class="btn-soft btn-sm" onclick="removeIdea(${i.id})">🗑️</button>
+                <button class="btn-gray btn-sm" onclick="removeIdea(${i.id})">🗑️</button>
               </div>
               <div class="vote-bar-wrap">
                 <div class="vote-bar-label">
-                  <span>Aprovação das famílias</span>
+                  <span>Aprovação da Party</span>
                   <span>${votes.length}/${totalFams} votos (${votePct}%)</span>
                 </div>
                 <div class="vote-bar-track">
-                  <div class="vote-bar-fill" style="width:${votePct}%; background:${i.approved ? 'var(--emerald)' : 'var(--tram-yellow)'};"></div>
+                  <div class="vote-bar-fill" style="width:${votePct}%; background:${i.approved ? 'var(--snes-green)' : 'var(--snes-yellow)'};"></div>
                 </div>
               </div>
               <div class="idea-actions">
-                <button class="btn-sm ${votedByMe ? 'btn-primary' : 'btn-soft'}" onclick="toggleVote(${i.id})">
+                <button class="btn-sm ${votedByMe ? 'btn-blue' : 'btn-gray'}" onclick="toggleVote(${i.id})">
                   ${votedByMe ? '👍 Votado' : '👍 Votar'}
                 </button>
-                <button class="btn-sm btn-emerald" onclick="approveIdeaToRoute(${i.id})">
-                  ✅ ${i.approved ? 'Usar novamente no Roteiro' : 'Aprovar p/ Roteiro'}
+                <button class="btn-sm btn-green" onclick="approveIdeaToRoute(${i.id})">
+                  ✅ ${i.approved ? 'Reenviar p/ Log' : 'Aprovar p/ Log do Dia'}
                 </button>
               </div>
             </div>
           `;
         }).join('');
 
-      // Roteiro
+      // Log do Dia agrupado por data (Nível 1, Nível 2...)
       const sorted = [...state.itinerary].sort((a,b) => a.startDate.localeCompare(b.startDate));
-      document.getElementById('itineraryList').innerHTML = sorted.length === 0
-        ? '<p style="color:var(--muted); font-size:0.9rem;">Ainda sem trajetos confirmados.</p>'
-        : sorted.map(i => {
-          const fam = getFamilyById(i.familyId);
-          const mapsUrl = buildDirectionsUrl(i.from, i.to);
-          return `
-            <div class="route-card" style="border-left-color:${fam.color};">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                <span class="badge" style="background:${fam.color}18; color:${fam.color};">${fam.name}</span>
-                <button class="btn-soft btn-sm" onclick="removeItinerary(${i.id})">🗑️</button>
-              </div>
-              <div class="route-path">${i.from} <span>→</span> ${i.to}</div>
-              <div class="route-meta">
-                <span class="meta-pill">📅 ${i.startDate}${i.endDate && i.endDate !== i.startDate ? ' a ' + i.endDate : ''}</span>
-                <span class="meta-pill">⏱️ ${i.duration}</span>
-              </div>
-              ${i.notes ? `<div style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">${i.notes}</div>` : ''}
-              <a class="btn-link btn-primary btn-sm" href="${mapsUrl}" target="_blank" rel="noopener">🧭 Abrir Rota no Google Maps</a>
+      if (sorted.length === 0) {
+        document.getElementById('itineraryList').innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum Save Point registado ainda.</p>';
+      } else {
+        const grouped = {};
+        sorted.forEach(item => {
+          const key = item.startDate;
+          if (!grouped[key]) grouped[key] = [];
+          grouped[key].push(item);
+        });
+        const dates = Object.keys(grouped).sort();
+        document.getElementById('itineraryList').innerHTML = dates.map((d, idx) => `
+          <div class="level-block">
+            <div class="level-header pixel-font">
+              <span>★ NÍVEL ${idx + 1} · ${d}</span>
+              <span style="color:var(--snes-gray);">${grouped[d].length} Save Point(s)</span>
             </div>
-          `;
-        }).join('');
+            ${grouped[d].map(i => {
+              const fam = getFamilyById(i.familyId);
+              const mapsUrl = buildDirectionsUrl(i.from, i.to);
+              return `
+                <div class="route-card" style="border-left-color:${fam.color};">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <span class="badge" style="background:${fam.color}; color:#fff;">${fam.name}</span>
+                    <button class="btn-gray btn-sm" onclick="removeItinerary(${i.id})">🗑️</button>
+                  </div>
+                  <div class="route-path">${i.from} → ${i.to}</div>
+                  <div class="route-meta">
+                    <span class="meta-pill">📅 ${i.startDate}${i.endDate && i.endDate !== i.startDate ? ' a ' + i.endDate : ''}</span>
+                    <span class="meta-pill">⏱️ ${i.duration}</span>
+                    ${i.cost ? `<span class="meta-pill">💰 Créditos: ${i.cost}</span>` : ''}
+                  </div>
+                  ${i.notes ? `<div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;"><strong>Entrada do Guia:</strong> ${i.notes}</div>` : ''}
+                  <a class="btn-link btn-blue btn-sm" href="${mapsUrl}" target="_blank" rel="noopener">🗺️ World Map & Rotas (Google Maps)</a>
+                </div>
+              `;
+            }).join('')}
+            <div class="stage-clear pixel-font">STAGE CLEAR ★</div>
+          </div>
+        `).join('');
+      }
 
       renderBags();
     }
