@@ -1805,7 +1805,7 @@
   <!-- Firebase Firestore (Sincronização em Tempo Real entre telemóveis) -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { getFirestore, doc, collection, onSnapshot, setDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
     // 1. Cola aqui a configuração do teu projeto Firebase (Configurações do projeto > Seus apps > Web):
     const FIREBASE_CONFIG = {
@@ -1837,15 +1837,114 @@
         const db = getFirestore(app);
         const tripRef = doc(db, 'travel_world', ROOM_ID);
 
+        // Presença em tempo real (quantas pessoas estão online na sala)
+        const PRESENCE_KEY = 'travel_world_session_id';
+        let sessionId = sessionStorage.getItem(PRESENCE_KEY);
+        if (!sessionId) {
+          sessionId = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : `sess-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          sessionStorage.setItem(PRESENCE_KEY, sessionId);
+        }
+        const presenceCol = collection(db, 'travel_world', ROOM_ID, 'presence');
+        const presenceRef = doc(presenceCol, sessionId);
+        const HEARTBEAT_MS = 25000;
+        const ONLINE_WINDOW_MS = 65000;
+
+        let isCloudOnline = false;
+        let lastPresenceDocs = [];
+        let presenceAvailable = true;
+
+        const computeOnlineCount = () => {
+          const now = Date.now();
+          let count = 0;
+          lastPresenceDocs.forEach((d) => {
+            if (d.id === sessionId) {
+              count++;
+              return;
+            }
+            const lastSeen = d.data()?.lastSeen;
+            if (!lastSeen) {
+              count++;
+              return;
+            }
+            const ms = typeof lastSeen.toMillis === 'function' ? lastSeen.toMillis() : Number(lastSeen);
+            if (!Number.isNaN(ms) && now - ms <= ONLINE_WINDOW_MS) {
+              count++;
+            }
+          });
+          return Math.max(count, isCloudOnline ? 1 : 0);
+        };
+
+        const refreshOnlineBadge = () => {
+          if (!isCloudOnline) return;
+          if (!presenceAvailable) {
+            updateSyncBadge('online', 'Online');
+            return;
+          }
+          const count = computeOnlineCount();
+          const label = `${count} online`;
+          updateSyncBadge('online', label);
+          const pill = document.getElementById('syncStatus');
+          if (pill) {
+            pill.title = `${count} ${count === 1 ? 'pessoa online' : 'pessoas online'} agora nesta sala`;
+          }
+        };
+
+        const sendHeartbeat = async () => {
+          if (!presenceAvailable) return;
+          try {
+            await setDoc(presenceRef, {
+              lastSeen: serverTimestamp()
+            }, { merge: true });
+          } catch (err) {
+            presenceAvailable = false;
+            console.warn('Presença indisponível (verifique as regras do Firestore):', err);
+            refreshOnlineBadge();
+          }
+        };
+
+        sendHeartbeat();
+        setInterval(sendHeartbeat, HEARTBEAT_MS);
+        setInterval(refreshOnlineBadge, 15000);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            sendHeartbeat();
+          }
+        });
+
+        window.addEventListener('pagehide', () => {
+          if (presenceAvailable) {
+            deleteDoc(presenceRef).catch(() => {});
+          }
+        });
+
+        onSnapshot(
+          presenceCol,
+          (snapshot) => {
+            lastPresenceDocs = snapshot.docs;
+            presenceAvailable = true;
+            refreshOnlineBadge();
+          },
+          (err) => {
+            presenceAvailable = false;
+            console.warn('Erro ao ler presença no Firestore:', err);
+            refreshOnlineBadge();
+          }
+        );
+
         const pushToCloud = async (payload) => {
           try {
             await setDoc(tripRef, {
               ...payload,
               updatedAt: serverTimestamp()
             });
-            updateSyncBadge('online', 'Online');
+            isCloudOnline = true;
+            refreshOnlineBadge();
           } catch (err) {
             console.error('Erro ao guardar no Firestore:', err);
+            isCloudOnline = false;
             updateSyncBadge('offline', 'Erro sync');
           }
         };
@@ -1857,7 +1956,8 @@
           (snapshot) => {
             if (snapshot.exists()) {
               applyRemoteState(snapshot.data());
-              updateSyncBadge('online', 'Online');
+              isCloudOnline = true;
+              refreshOnlineBadge();
             } else {
               // Primeira ligação: publica os dados locais atuais na nuvem
               pushToCloud(getSharedPayload());
@@ -1865,6 +1965,7 @@
           },
           (err) => {
             console.error('Erro no listener do Firestore:', err);
+            isCloudOnline = false;
             updateSyncBadge('offline', 'Offline');
           }
         );
