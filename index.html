@@ -17,11 +17,11 @@
       --mario-red: #E52521;
       --yoshi-green: #43B047;
       --yoshi-dark: #2E8B32;
+      --cyan-blue: #0EA5E9;
       --coin-yellow: #FBD000;
-      --pipe-teal: #0099A8;
       --border: 2px solid #1E2028;
       --shadow-card: 0 4px 0 #1E2028;
-      --shadow-btn: 0 3px 0 #1E2028;
+      --shadow-btn: 0 4px 0 #1E2028;
       --radius: 16px;
       --radius-sm: 12px;
     }
@@ -45,7 +45,7 @@
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .section-heading, .logo-text, button, .btn-link, .level-header {
+    h1, h2, h3, .section-heading, .logo-text, button, .btn-link, .level-header, .badge, .p-badge, .coop-badge, .hud-pill {
       font-family: 'Fredoka', sans-serif;
     }
 
@@ -189,13 +189,26 @@
     /* Título centralizado diretamente sobre o fundo */
     .stage-title-wrap {
       text-align: center;
-      margin-bottom: 22px;
-      padding: 0 8px;
+      margin-bottom: 20px;
+      padding: 4px 8px 0;
     }
     .stage-title-wrap h2 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
+      font-weight: 700;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .stage-title-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
     }
     .stage-title-wrap p {
       font-size: 0.92rem;
@@ -218,25 +231,26 @@
     /* Grelha CHARACTER SELECT (Super Mario World / Mario Party) */
     .character-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
       margin-bottom: 26px;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       .character-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
       }
     }
 
+    .player-card,
     .char-card {
       position: relative;
       background: #FFFFFF;
-      border: var(--border);
-      border-radius: var(--radius);
-      padding: 20px 12px 16px;
+      border: 2px solid #1E2028;
+      border-radius: 16px;
+      padding: 20px 14px;
       text-align: center;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 5px 0 #1E2028;
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
       display: flex;
@@ -245,14 +259,17 @@
       justify-content: center;
       min-height: 158px;
     }
+    .player-card:hover,
     .char-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 7px 0 #1E2028;
+      box-shadow: 0 8px 0 #1E2028;
     }
+    .player-card:active,
     .char-card:active {
       transform: translateY(2px);
       box-shadow: 0 2px 0 #1E2028;
     }
+    .player-card.selected,
     .char-card.selected {
       background: #FFFDF0;
       border-width: 3px;
@@ -323,9 +340,10 @@
 
     /* Slot vazio de jogo para Novo Player */
     .char-slot-add {
-      background: rgba(255, 255, 255, 0.55);
-      border: 2.5px dashed var(--ink);
-      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.6);
+      border: 2px dashed #1E2028;
+      border-radius: 16px;
+      padding: 20px 14px;
       min-height: 158px;
       display: flex;
       flex-direction: column;
@@ -339,6 +357,9 @@
     .char-slot-add:hover {
       transform: translateY(-3px);
       background: #FEF9C3;
+    }
+    .char-slot-add:active {
+      transform: translateY(2px);
     }
     .slot-icon {
       width: 56px;
@@ -428,12 +449,12 @@
     }
     button:active, .btn-link:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--ink);
+      box-shadow: 0 2px 0 #1E2028;
     }
     .btn-green { background: var(--yoshi-green); color: #FFFFFF; }
     .btn-yellow { background: var(--coin-yellow); color: var(--ink); }
     .btn-red { background: var(--mario-red); color: #FFFFFF; }
-    .btn-blue { background: var(--sky-blue); color: #FFFFFF; }
+    .btn-blue { background: var(--cyan-blue); color: #FFFFFF; }
     .btn-white { background: #FFFFFF; color: var(--ink); }
     .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
     .btn-full { width: 100%; }
@@ -697,7 +718,7 @@
     /* Faixa de Colinas Verdes Onduladas (Overworld) */
     .hills-footer {
       position: fixed;
-      bottom: 58px;
+      bottom: 62px;
       left: 0;
       right: 0;
       height: 54px;
@@ -802,10 +823,20 @@
     <!-- SEPARADOR 1: CHARACTER SELECT (PLAYERS) & CLIMA -->
     <section id="tab-familias" class="tab-section active">
       <div class="stage-title-wrap">
-        <h2>Escolhe o teu Player!</h2>
-        <p>Toca numa carta para jogar como essa família ou adiciona um novo Player ao grupo.</p>
+        <h2>
+          <span class="stage-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <path d="M4 8.5L11.5 5.5L20.5 8.5L28 5.5V23.5L20.5 26.5L11.5 23.5L4 26.5V8.5Z" fill="#FBD000" stroke="#1E2028" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M11.5 5.5V23.5M20.5 8.5V26.5" stroke="#1E2028" stroke-width="2"/>
+              <circle cx="16" cy="15.5" r="2.6" fill="#E52521" stroke="#1E2028" stroke-width="1.5"/>
+            </svg>
+          </span>
+          Prontos para a próxima Fase?
+        </h2>
+        <p>Toca numa carta para jogar como esse Player ou adiciona uma nova família ao grupo.</p>
       </div>
 
+      <div class="section-heading"><span>🎮 Players na Viagem</span></div>
       <!-- Grelha Character Select diretamente sobre o fundo -->
       <div class="character-grid" id="familiesGrid"></div>
 
@@ -1003,7 +1034,7 @@
   </div>
 
   <script>
-    const COLORS = ['#E52521', '#43B047', '#0099A8', '#7C3AED', '#F59E0B', '#EC4899'];
+    const COLORS = ['#E52521', '#43B047', '#0EA5E9', '#7C3AED', '#F59E0B', '#EC4899'];
     const STORAGE_KEY = 'guia_viagem_familias_v2';
     let bagFilter = 'Todos';
     let pendingAction = null;
@@ -1022,6 +1053,7 @@
     function getPlayerColor(idx, fam) {
       if (idx === 0) return '#E52521';
       if (idx === 1) return '#43B047';
+      if (idx === 2) return '#0EA5E9';
       return fam.color || COLORS[idx % COLORS.length];
     }
 
@@ -1379,9 +1411,9 @@
         const pColor = getPlayerColor(idx, f);
         const isSelected = f.id === state.currentFamilyId;
         return `
-          <div class="char-card ${isSelected ? 'selected' : ''}" onclick="setCurrentFamily('${f.id}')">
+          <div class="player-card char-card ${isSelected ? 'selected' : ''}" onclick="setCurrentFamily('${f.id}')">
             ${isSelected ? '<span class="char-active-tag">Ativo</span>' : ''}
-            <button class="char-edit-btn" onclick="editFamily(event, '${f.id}')" title="Editar apelido">✏️</button>
+            <button class="char-edit-btn" onclick="editFamily(event, '${f.id}')" title="Editar apelido" aria-label="Editar apelido">✏️</button>
             <div class="char-avatar" style="background:${pColor};">P${idx + 1}</div>
             <div class="char-name">${f.name}</div>
             <div class="char-role">Player ${idx + 1}</div>
@@ -1389,8 +1421,8 @@
         `;
       }).join('') + `
         <div class="char-slot-add" onclick="openNewPlayerModal()" role="button" tabindex="0">
-          <div class="slot-icon">?</div>
-          <div class="slot-label">Novo Player</div>
+          <div class="slot-icon">+</div>
+          <div class="slot-label">+ Novo Player</div>
         </div>
       `;
 
