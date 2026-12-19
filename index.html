@@ -2,236 +2,450 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Passaporte de Viagem — Famílias</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Guia de Viagem — Famílias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F7F6F1;
-      --card: #FFFFFF;
-      --ink: #2C2A29;
-      --muted: #6E6A65;
-      --blue: #1D6FA5;
-      --red: #D94E34;
-      --yellow: #E5A01D;
-      --purple: #7B3FA0;
-      --line: #E0DDD3;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --tram-yellow: #F5B82E;
+      --tile-blue: #1D6FA5;
+      --coral: #E05A47;
+      --emerald: #10B981;
+      --purple: #7C3AED;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
       color: var(--ink);
-      background-image: radial-gradient(#dcd9cf 1px, transparent 1px);
-      background-size: 20px 20px;
-      padding-bottom: 90px;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding-bottom: 92px;
+      min-height: 100vh;
     }
 
-    /* Cabeçalho estilo passaporte / carimbos */
+    /* Cabeçalho estilo App Social */
     header {
-      background: var(--card);
-      border-bottom: 3px dashed var(--blue);
-      padding: 16px 20px;
-      text-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--line);
+      padding: 12px 16px 10px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      z-index: 30;
     }
-    .stamp-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.4rem;
-      color: var(--blue);
-      border: 2px solid var(--blue);
-      border-radius: 999px;
-      padding: 6px 18px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transform: rotate(-1deg);
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
     }
-    .active-user-bar {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .brand-row {
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.3px;
     }
-    .pill-select {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      padding: 4px 10px;
+    .doodle-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.15rem;
+    }
+
+    /* Seletor de família estilo Stories / Chips */
+    .story-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .story-bar::-webkit-scrollbar { display: none; }
+    .story-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 2px dashed var(--purple);
-      background: #FAF5FF;
-      color: var(--purple);
+      background: #F1F5F9;
+      border: 2px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
       cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .story-chip.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
     }
 
-    /* Container principal */
+    /* Conteúdo Principal */
     main {
-      max-width: 780px;
-      margin: 20px auto;
-      padding: 0 16px;
+      max-width: 760px;
+      margin: 18px auto;
+      padding: 0 14px;
     }
 
-    .tab-section { display: none; animation: fadeIn 0.2s ease; }
+    .tab-section { display: none; animation: slideUp 0.25s ease; }
     .tab-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Cartões estilo Bilhete / Selo */
-    .ticket-card {
-      background: var(--card);
-      border: 2px dashed var(--line);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      position: relative;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.03);
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .ticket-card.blue { border-color: var(--blue); }
-    .ticket-card.red { border-color: var(--red); }
-    .ticket-card.yellow { border-color: var(--yellow); }
-    .ticket-card.purple { border-color: var(--purple); }
 
-    h2 {
+    /* Hero Card Ilustrado */
+    .hero-card {
+      background: linear-gradient(135deg, #1D6FA5 0%, #15517A 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+    }
+    .hero-card h2 {
       font-family: 'Fredoka', sans-serif;
       font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+    .hero-card p { font-size: 0.84rem; opacity: 0.9; line-height: 1.4; }
+    .hero-svg { width: 82px; height: 82px; flex-shrink: 0; }
+
+    /* Cartões */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .stamp-badge {
-      display: inline-block;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1.5px solid currentColor;
-      transform: rotate(-1.5deg);
+      color: var(--ink);
     }
 
     /* Formulários */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border: 1.5px solid var(--line);
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
-      background: #FCFBF8;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      background: #F8FAFC;
+      color: var(--ink);
+      margin-bottom: 12px;
+      transition: border-color 0.15s, background 0.15s;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--tile-blue);
+      background: #FFFFFF;
+    }
 
-    button {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      padding: 10px 16px;
+    /* Botões (Lei de Fitts - alvos confortáveis) */
+    button, .btn-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      padding: 12px 16px;
       border: none;
-      border-radius: 10px;
+      border-radius: 14px;
       cursor: pointer;
       font-size: 0.9rem;
-      transition: transform 0.1s;
-    }
-    button:active { transform: scale(0.98); }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-yellow { background: var(--yellow); color: #fff; }
-    .btn-purple { background: var(--purple); color: #fff; }
-    .btn-outline { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
-    .btn-small { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
-
-    /* Lista de famílias */
-    .family-item {
-      display: flex;
-      justify-content: space-between;
+      display: inline-flex;
       align-items: center;
-      padding: 12px;
-      border-radius: 10px;
-      background: #FCFBF8;
-      border: 1.5px dashed var(--line);
-      margin-bottom: 8px;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    button:active, .btn-link:active { transform: scale(0.97); }
+    .btn-primary { background: var(--tile-blue); color: #fff; }
+    .btn-yellow { background: var(--tram-yellow); color: #1E293B; }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-soft { background: #F1F5F9; color: var(--ink); border: 1px solid var(--line); }
+    .btn-sm { padding: 8px 12px; font-size: 0.8rem; border-radius: 11px; }
+    .btn-full { width: 100%; }
+
+    /* Famílias */
+    .family-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--line);
+      margin-bottom: 10px;
       gap: 10px;
     }
-    .family-dot {
-      width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px;
+    .family-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
     }
 
-    /* Itens de Roteiro e Malas */
-    .item-row {
+    /* Cartão de Ideia com Votação e Gráfico */
+    .idea-card {
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .idea-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--line);
-      margin-bottom: 10px;
-      background: #fff;
+      gap: 10px;
+      margin-bottom: 8px;
     }
-    .item-done { opacity: 0.55; text-decoration: line-through; }
-
-    .weather-box {
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #FFF6E0;
-      border: 1.5px dashed var(--yellow);
-      color: #8A5A00;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge-approved { background: #D1FAE5; color: #065F46; }
+    .vote-bar-wrap {
+      margin: 10px 0;
+    }
+    .vote-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .vote-bar-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .vote-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .idea-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Cartão de Roteiro */
+    .route-card {
+      border: 1.5px solid var(--line);
+      border-left: 5px solid var(--tile-blue);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .route-path {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .route-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-pill {
+      background: #F1F5F9;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-weight: 600;
-      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    /* Chips de Filtro nas Listas */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-chip.active { background: var(--ink); color: #fff; }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .list-item.done { opacity: 0.55; background: #F8FAFC; }
+    .list-item.done .item-text { text-decoration: line-through; }
+
+    /* Clima */
+    .weather-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    /* Gráfico Geral de Aprovação */
+    .summary-chart-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .donut {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--ink);
     }
 
     /* Navegação Inferior Fixa */
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: var(--card);
-      border-top: 2px dashed var(--line);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--line);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px;
-      z-index: 30;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
     }
     .nav-btn {
       background: none;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 7px 14px;
+      border-radius: 14px;
+      flex: 1;
+      max-width: 110px;
     }
-    .nav-btn.active { color: var(--blue); background: #EEF6FB; font-weight: 700; }
+    .nav-btn span.icon { font-size: 1.25rem; }
+    .nav-btn.active { color: var(--tile-blue); background: #EBF5FB; }
 
-    /* Modal de Confirmação */
+    /* Modal */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.45);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -239,13 +453,12 @@
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
-      background: var(--card);
-      border: 3px dashed var(--blue);
-      border-radius: 16px;
+      background: #fff;
+      border-radius: 22px;
       padding: 22px;
-      max-width: 420px;
+      max-width: 430px;
       width: 100%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
   </style>
@@ -253,158 +466,205 @@
 <body>
 
   <header>
-    <div class="stamp-title">✈️ Passaporte de Viagem</div>
-    <div class="active-user-bar">
-      <span>A usar como:</span>
-      <select id="currentFamilySelect" class="pill-select" onchange="setCurrentFamily(this.value)"></select>
-      <button class="btn-outline btn-small" onclick="copyShareLink()">🔗 Copiar Link</button>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <span>🧭</span> Guia de Viagem
+        </div>
+        <div class="doodle-strip" aria-hidden="true">
+          <span title="Elétrico">🚋</span>
+          <span title="Pontos turísticos">🏰</span>
+          <span title="Pontes e passeios">🌉</span>
+          <span title="Gastronomia">🥐</span>
+        </div>
+      </div>
+      <div class="story-bar" id="familyStoryBar"></div>
     </div>
   </header>
 
   <main>
-    <!-- SEPARADOR 1: FAMÍLIAS -->
+    <!-- SEPARADOR 1: FAMÍLIAS & CLIMA -->
     <section id="tab-familias" class="tab-section active">
-      <div class="ticket-card purple">
-        <h2 style="color: var(--purple);">👨‍👩‍👧‍👦 Famílias na Viagem</h2>
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
-          Sem login e sem senha! Qualquer família pode editar o seu apelido ou adicionar uma nova família abaixo.
-        </p>
+      <div class="hero-card">
+        <div>
+          <h2>Prontos para explorar?</h2>
+          <p>Sugiram ideias, votem nos pontos favoritos e montem o roteiro juntos com o Google Maps.</p>
+        </div>
+        <!-- Ilustração vetorial inspirada em eléctrico/bússola -->
+        <svg class="hero-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="44" fill="#F5B82E" fill-opacity="0.22"/>
+          <rect x="24" y="28" width="52" height="44" rx="10" fill="#F5B82E" stroke="#1E293B" stroke-width="3.5"/>
+          <rect x="30" y="36" width="17" height="16" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="53" y="36" width="17" height="16" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="24" y="57" width="52" height="6" fill="#FFFFFF"/>
+          <circle cx="38" cy="72" r="4" fill="#1E293B"/>
+          <circle cx="62" cy="72" r="4" fill="#1E293B"/>
+          <path d="M40 28L50 16L60 28" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="42" y1="16" x2="58" y2="16" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👨‍👩‍👧‍👦 Famílias na Viagem</div>
         <div id="familiesList"></div>
-        <div style="display: flex; gap: 8px; margin-top: 12px;">
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
           <input type="text" id="newFamilyName" placeholder="Ex.: Família Silva" style="margin-bottom: 0;" />
           <button class="btn-purple" onclick="addFamily()">+ Adicionar</button>
         </div>
       </div>
 
-      <div class="ticket-card yellow">
-        <h2 style="color: var(--yellow);">🌤️ Consultar Clima para a Viagem</h2>
+      <div class="card">
+        <div class="card-title">🌤️ Previsão do Tempo no Destino</div>
         <div class="grid-2">
           <div>
-            <label>Cidade de destino</label>
-            <input type="text" id="weatherCity" placeholder="Ex.: Londres, Viena, Porto" />
+            <label>Cidade</label>
+            <input type="text" id="weatherCity" placeholder="Ex.: Lisboa, Porto, Viena..." />
           </div>
           <div>
             <label>Data da visita</label>
             <input type="date" id="weatherDate" />
           </div>
         </div>
-        <button class="btn-yellow" onclick="checkWeather()">Verificar Previsão</button>
-        <div id="weatherResult" style="margin-top: 10px; font-size: 0.9rem;"></div>
+        <button class="btn-yellow btn-full" onclick="checkWeather()">Consultar Clima</button>
+        <div id="weatherResult"></div>
       </div>
     </section>
 
-    <!-- SEPARADOR 2: ROTEIRO -->
-    <section id="tab-roteiro" class="tab-section">
-      <div class="ticket-card blue">
-        <h2 style="color: var(--blue);">📅 Adicionar ao Roteiro</h2>
-        <div class="grid-2">
-          <div>
-            <label>Dia / Data</label>
-            <input type="date" id="tripDate" />
-          </div>
-          <div>
-            <label>Tempo estimado de viagem</label>
-            <input type="text" id="tripDuration" placeholder="Ex.: 25 min de metro" />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label>Saída de onde?</label>
-            <input type="text" id="tripFrom" placeholder="Ex.: Hotel Central" />
-          </div>
-          <div>
-            <label>Para onde?</label>
-            <input type="text" id="tripTo" placeholder="Ex.: Torre de Belém" />
-          </div>
-        </div>
-        <label>Notas ou link do mapa (opcional)</label>
-        <input type="text" id="tripNotes" placeholder="Ex.: Comprar bilhetes antes" />
-        <button class="btn-blue" onclick="promptSaveItinerary()">Salvar Opção no Roteiro</button>
-      </div>
-
-      <div class="ticket-card">
-        <h2 style="color: var(--ink);">🗺️ Plano Confirmado</h2>
-        <div id="itineraryList"></div>
-      </div>
-    </section>
-
-    <!-- SEPARADOR 3: IDEIAS -->
+    <!-- SEPARADOR 2: IDEIAS & VOTAÇÃO (AGORA ANTES DO ROTEIRO) -->
     <section id="tab-ideias" class="tab-section">
-      <div class="ticket-card yellow">
-        <h2 style="color: var(--yellow);">💡 Indicar um Sítio / Ideia</h2>
-        <label>Nome do local ou passeio</label>
-        <input type="text" id="ideaTitle" placeholder="Ex.: Museu de História Natural" />
-        <label>Por que vale a pena ir? (opcional)</label>
-        <input type="text" id="ideaDesc" placeholder="Ex.: Entrada gratuita e ótimo para crianças" />
-        <button class="btn-yellow" onclick="addIdea()">Adicionar Ideia</button>
+      <div class="card">
+        <div class="card-title">💡 Sugerir um Sítio ou Passeio</div>
+        <label>Nome do local ou atração</label>
+        <input type="text" id="ideaTitle" placeholder="Ex.: Torre de Belém, Elétrico 28..." />
+        <label>Por que vale a pena? (opcional)</label>
+        <input type="text" id="ideaDesc" placeholder="Ex.: Vista incrível e ótimo para fotos" />
+        <button class="btn-yellow btn-full" onclick="addIdea()">+ Publicar Ideia</button>
       </div>
 
-      <div class="ticket-card">
-        <h2>📌 Mural de Ideias das Famílias</h2>
+      <div class="card">
+        <div class="card-title">📊 Votação e Aprovação</div>
+        <div id="ideasSummaryChart"></div>
         <div id="ideasList"></div>
       </div>
     </section>
 
-    <!-- SEPARADOR 4: MALAS -->
-    <section id="tab-malas" class="tab-section">
-      <div class="ticket-card red">
-        <h2 style="color: var(--red);">🧳 Arrumar as Malas</h2>
+    <!-- SEPARADOR 3: ROTEIRO COM GOOGLE MAPS -->
+    <section id="tab-roteiro" class="tab-section">
+      <div class="card">
+        <div class="card-title">🗺️ Planejar Dia & Rota (Google Maps)</div>
         <div class="grid-2">
           <div>
-            <label>Item para levar</label>
-            <input type="text" id="bagItem" placeholder="Ex.: Adaptador de tomada, casacos..." />
+            <label>Data de ida</label>
+            <input type="date" id="tripStartDate" />
           </div>
           <div>
-            <label>De quem é?</label>
-            <select id="bagOwner"></select>
+            <label>Data de volta</label>
+            <input type="date" id="tripEndDate" />
           </div>
         </div>
-        <button class="btn-red" onclick="addBagItem()">+ Adicionar à Lista</button>
+        <label>Local de saída</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="tripFrom" placeholder="Ex.: Estação de Coimbra-B ou Hotel" style="margin-bottom:0;" />
+          <button type="button" class="btn-soft btn-sm" onclick="searchMaps('tripFrom')" title="Pesquisar no Google Maps">📍</button>
+        </div>
+        <div style="height:10px;"></div>
+        <label>Destino</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="tripTo" placeholder="Ex.: Torre de Belém, Lisboa" style="margin-bottom:0;" />
+          <button type="button" class="btn-soft btn-sm" onclick="searchMaps('tripTo')" title="Pesquisar no Google Maps">📍</button>
+        </div>
+        <div style="height:10px;"></div>
+        <label>Tempo de viagem (opcional — ou veja no Maps)</label>
+        <input type="text" id="tripDuration" placeholder="Ex.: calculado no Google Maps" />
+        <label>Notas (opcional)</label>
+        <input type="text" id="tripNotes" placeholder="Ex.: Levar casacos, comprar bilhete online" />
+        <div class="grid-2">
+          <button type="button" class="btn-soft" onclick="previewMapsRoute()">🧭 Ver Rota e Tempo no Maps</button>
+          <button type="button" class="btn-primary" onclick="promptSaveItinerary()">Salvar no Roteiro</button>
+        </div>
       </div>
 
-      <div class="ticket-card">
-        <h2>✅ Checklist da Bagagem</h2>
+      <div class="card">
+        <div class="card-title">📅 Roteiro Confirmado</div>
+        <div id="itineraryList"></div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR 4: COMPRAS & LISTAS -->
+    <section id="tab-listas" class="tab-section">
+      <div class="card">
+        <div class="card-title">🛍️ Compras & Listas</div>
+        <div class="grid-2">
+          <div>
+            <label>Item</label>
+            <input type="text" id="bagItem" placeholder="Ex.: Água, snacks, bilhetes, adaptador..." />
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="bagCategory">
+              <option value="Compras">🛒 Compras</option>
+              <option value="Malas">🧳 Malas</option>
+              <option value="Documentos">📄 Documentos</option>
+              <option value="Geral">📌 Geral</option>
+            </select>
+          </div>
+        </div>
+        <label>Responsável / Família</label>
+        <select id="bagOwner"></select>
+        <button class="btn-coral btn-full" onclick="addBagItem()">+ Adicionar à Lista</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ Progresso da Lista</div>
+        <div id="bagsProgress"></div>
+        <div class="filter-row" id="bagFilters">
+          <button class="filter-chip active" onclick="setBagFilter('Todos', this)">Todos</button>
+          <button class="filter-chip" onclick="setBagFilter('Compras', this)">🛒 Compras</button>
+          <button class="filter-chip" onclick="setBagFilter('Malas', this)">🧳 Malas</button>
+          <button class="filter-chip" onclick="setBagFilter('Documentos', this)">📄 Documentos</button>
+          <button class="filter-chip" onclick="setBagFilter('Geral', this)">📌 Geral</button>
+        </div>
         <div id="bagsList"></div>
       </div>
     </section>
   </main>
 
-  <!-- Barra de Navegação Inferior -->
+  <!-- Navegação Inferior -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('familias', this)"><span>🏠</span>Famílias</button>
-    <button class="nav-btn" onclick="switchTab('roteiro', this)"><span>🗺️</span>Roteiro</button>
-    <button class="nav-btn" onclick="switchTab('ideias', this)"><span>💡</span>Ideias</button>
-    <button class="nav-btn" onclick="switchTab('malas', this)"><span>🧳</span>Malas</button>
+    <button class="nav-btn active" onclick="switchTab('familias', this)"><span class="icon">🏰</span>Famílias</button>
+    <button class="nav-btn" onclick="switchTab('ideias', this)"><span class="icon">💡</span>Ideias</button>
+    <button class="nav-btn" onclick="switchTab('roteiro', this)"><span class="icon">🗺️</span>Roteiro</button>
+    <button class="nav-btn" onclick="switchTab('listas', this)"><span class="icon">🛍️</span>Listas</button>
   </nav>
 
-  <!-- Janela Modal de Confirmação -->
+  <!-- Modal de Confirmação -->
   <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
-      <h2 style="color: var(--blue);">🛂 Confirmar Carimbo?</h2>
-      <p id="confirmMessage" style="font-size: 0.92rem; line-height: 1.5; color: var(--ink);"></p>
+      <div class="card-title" style="color:var(--tile-blue);">✅ Confirmar Opção</div>
+      <div id="confirmMessage" style="font-size:0.92rem; line-height:1.5; color:var(--ink);"></div>
       <div class="modal-actions">
-        <button class="btn-outline" onclick="closeModal()">Cancelar</button>
-        <button class="btn-blue" id="confirmBtn">Confirmar e Salvar</button>
+        <button class="btn-soft" onclick="closeModal()">Cancelar</button>
+        <button class="btn-primary" id="confirmBtn">Confirmar</button>
       </div>
     </div>
   </div>
 
   <script>
-    const COLORS = ['#1D6FA5', '#D94E34', '#7B3FA0', '#2D8A68', '#E5A01D', '#C23B75'];
-    const STORAGE_KEY = 'passaporte_viagem_familias_v1';
+    const COLORS = ['#1D6FA5', '#E05A47', '#7C3AED', '#10B981', '#F59E0B', '#EC4899'];
+    const STORAGE_KEY = 'guia_viagem_familias_v2';
+    let bagFilter = 'Todos';
+    let pendingAction = null;
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       currentFamilyId: 'cantero',
       families: [
         { id: 'cantero', name: 'Família Cantero', color: '#1D6FA5' },
-        { id: 'mazzeto', name: 'Família Mazzeto', color: '#D94E34' }
+        { id: 'mazzeto', name: 'Família Mazzeto', color: '#E05A47' }
       ],
-      itinerary: [],
       ideas: [],
+      itinerary: [],
       bags: []
     };
-
-    let pendingAction = null;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -415,11 +675,16 @@
       document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.add('active');
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+      else {
+        const idx = ['familias','ideias','roteiro','listas'].indexOf(tabId);
+        if (idx >= 0) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openConfirmModal(message, onConfirm) {
-      document.getElementById('confirmMessage').innerHTML = message;
+    function openConfirmModal(msg, onConfirm) {
+      document.getElementById('confirmMessage').innerHTML = msg;
       pendingAction = onConfirm;
       document.getElementById('confirmModal').classList.add('open');
     }
@@ -447,50 +712,117 @@
       const input = document.getElementById('newFamilyName');
       const name = input.value.trim();
       if (!name) return alert('Escreva o nome ou apelido da família.');
-      const newFam = {
+      state.families.push({
         id: 'fam_' + Date.now(),
         name,
         color: COLORS[state.families.length % COLORS.length]
-      };
-      state.families.push(newFam);
+      });
       input.value = '';
       saveState();
     }
 
     function editFamily(id) {
       const fam = getFamilyById(id);
-      const novo = prompt('Alterar apelido/nome da família:', fam.name);
+      const novo = prompt('Alterar apelido da família:', fam.name);
       if (novo && novo.trim()) {
-        openConfirmModal(`Confirmar alteração de <strong>${fam.name}</strong> para <strong>${novo.trim()}</strong>?`, () => {
+        openConfirmModal(`Alterar <strong>${fam.name}</strong> para <strong>${novo.trim()}</strong>?`, () => {
           fam.name = novo.trim();
           saveState();
         });
       }
     }
 
-    function promptSaveItinerary() {
-      const date = document.getElementById('tripDate').value;
+    /* GOOGLE MAPS */
+    function searchMaps(inputId) {
+      const q = document.getElementById(inputId).value.trim();
+      if (!q) return alert('Escreva um local para pesquisar no Google Maps.');
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank');
+    }
+
+    function buildDirectionsUrl(from, to) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}`;
+    }
+
+    function previewMapsRoute() {
       const from = document.getElementById('tripFrom').value.trim();
       const to = document.getElementById('tripTo').value.trim();
-      const duration = document.getElementById('tripDuration').value.trim() || 'Não informado';
+      if (!from || !to) return alert('Preencha o local de saída e o destino.');
+      window.open(buildDirectionsUrl(from, to), '_blank');
+    }
+
+    /* IDEIAS & VOTAÇÃO */
+    function addIdea() {
+      const title = document.getElementById('ideaTitle').value.trim();
+      const desc = document.getElementById('ideaDesc').value.trim();
+      if (!title) return alert('Escreva o nome do sítio ou passeio.');
+      state.ideas.push({
+        id: Date.now(),
+        title, desc,
+        familyId: state.currentFamilyId,
+        votes: [state.currentFamilyId],
+        approved: false
+      });
+      document.getElementById('ideaTitle').value = '';
+      document.getElementById('ideaDesc').value = '';
+      saveState();
+    }
+
+    function toggleVote(ideaId) {
+      const idea = state.ideas.find(i => i.id === ideaId);
+      if (!idea) return;
+      if (!idea.votes) idea.votes = [];
+      const me = state.currentFamilyId;
+      if (idea.votes.includes(me)) {
+        idea.votes = idea.votes.filter(v => v !== me);
+      } else {
+        idea.votes.push(me);
+      }
+      saveState();
+    }
+
+    function approveIdeaToRoute(ideaId) {
+      const idea = state.ideas.find(i => i.id === ideaId);
+      if (!idea) return;
+      openConfirmModal(`Aprovar <strong>${idea.title}</strong> e enviar para o Roteiro?`, () => {
+        idea.approved = true;
+        document.getElementById('tripTo').value = idea.title;
+        document.getElementById('tripNotes').value = idea.desc || '';
+        saveState();
+        switchTab('roteiro');
+      });
+    }
+
+    function removeIdea(ideaId) {
+      openConfirmModal('Remover esta ideia?', () => {
+        state.ideas = state.ideas.filter(i => i.id !== ideaId);
+        saveState();
+      });
+    }
+
+    /* ROTEIRO */
+    function promptSaveItinerary() {
+      const startDate = document.getElementById('tripStartDate').value;
+      const endDate = document.getElementById('tripEndDate').value || startDate;
+      const from = document.getElementById('tripFrom').value.trim();
+      const to = document.getElementById('tripTo').value.trim();
+      const duration = document.getElementById('tripDuration').value.trim() || 'Ver no Google Maps';
       const notes = document.getElementById('tripNotes').value.trim();
 
-      if (!date || !from || !to) {
-        return alert('Preencha pelo menos a data, de onde sai e para onde vai.');
+      if (!startDate || !from || !to) {
+        return alert('Preencha a data de ida, o local de saída e o destino.');
       }
 
       const fam = getFamilyById(state.currentFamilyId);
       const msg = `
-        <strong>Data:</strong> ${date}<br>
+        <strong>Datas:</strong> ${startDate}${endDate !== startDate ? ' até ' + endDate : ''}<br>
         <strong>Trajeto:</strong> ${from} → ${to}<br>
-        <strong>Tempo de viagem:</strong> ${duration}<br>
-        <strong>Registado por:</strong> ${fam.name}
+        <strong>Tempo:</strong> ${duration}<br>
+        <strong>Por:</strong> ${fam.name}
       `;
-
       openConfirmModal(msg, () => {
         state.itinerary.push({
           id: Date.now(),
-          date, from, to, duration, notes,
+          startDate, endDate, from, to, duration, notes,
           familyId: fam.id
         });
         document.getElementById('tripFrom').value = '';
@@ -508,31 +840,20 @@
       });
     }
 
-    function addIdea() {
-      const title = document.getElementById('ideaTitle').value.trim();
-      const desc = document.getElementById('ideaDesc').value.trim();
-      if (!title) return alert('Escreva o nome do sítio ou passeio.');
-      const fam = getFamilyById(state.currentFamilyId);
-      state.ideas.push({ id: Date.now(), title, desc, familyId: fam.id });
-      document.getElementById('ideaTitle').value = '';
-      document.getElementById('ideaDesc').value = '';
-      saveState();
-    }
-
-    function moveIdeaToItinerary(id) {
-      const idea = state.ideas.find(i => i.id === id);
-      if (!idea) return;
-      document.getElementById('tripTo').value = idea.title;
-      document.getElementById('tripNotes').value = idea.desc;
-      switchTab('roteiro', document.querySelectorAll('.nav-btn')[1]);
-      alert('Preencha a data e o local de saída para confirmar no roteiro!');
+    /* COMPRAS & LISTAS */
+    function setBagFilter(cat, btn) {
+      bagFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderBags();
     }
 
     function addBagItem() {
       const item = document.getElementById('bagItem').value.trim();
+      const category = document.getElementById('bagCategory').value;
       const owner = document.getElementById('bagOwner').value;
-      if (!item) return alert('Escreva o item que precisa levar.');
-      state.bags.push({ id: Date.now(), item, owner, done: false });
+      if (!item) return alert('Escreva o item.');
+      state.bags.push({ id: Date.now(), item, category, owner, done: false });
       document.getElementById('bagItem').value = '';
       saveState();
     }
@@ -547,113 +868,169 @@
       saveState();
     }
 
-    function copyShareLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        alert('Link copiado! Envie para as outras famílias.');
-      });
-    }
-
-    // API gratuita Open-Meteo (sem chave!)
+    /* CLIMA */
     async function checkWeather() {
       const city = document.getElementById('weatherCity').value.trim();
       const date = document.getElementById('weatherDate').value;
       const box = document.getElementById('weatherResult');
       if (!city || !date) return alert('Informe a cidade e a data.');
-
-      box.innerHTML = 'A consultar previsão...';
+      box.innerHTML = '<p style="margin-top:8px; color:var(--muted);">A consultar...</p>';
       try {
         const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=pt`);
         const geo = await geoRes.json();
-        if (!geo.results || geo.results.length === 0) {
-          box.innerHTML = 'Cidade não encontrada. Tente outro nome.';
+        if (!geo.results || !geo.results.length) {
+          box.innerHTML = '<p style="margin-top:8px;">Cidade não encontrada.</p>';
           return;
         }
         const { latitude, longitude, name, country } = geo.results[0];
         const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&start_date=${date}&end_date=${date}`);
         const w = await wRes.json();
-
-        if (w.daily && w.daily.time && w.daily.time.length > 0) {
-          const tmax = w.daily.temperature_2m_max[0];
-          const tmin = w.daily.temperature_2m_min[0];
-          const rain = w.daily.precipitation_probability_max[0] ?? 0;
-          box.innerHTML = `<div class="weather-box">📍 ${name} (${country}) — ${date}: ${tmin}°C a ${tmax}°C | Chuva: ${rain}%</div>`;
+        if (w.daily && w.daily.time && w.daily.time.length) {
+          box.innerHTML = `<div class="weather-pill">🌤️ ${name} (${country}) — ${date}: ${w.daily.temperature_2m_min[0]}°C a ${w.daily.temperature_2m_max[0]}°C • Chuva: ${w.daily.precipitation_probability_max[0] ?? 0}%</div>`;
         } else {
-          box.innerHTML = 'Previsão exata disponível apenas para datas até 16 dias a partir de hoje.';
+          box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--muted);">Previsão exata disponível até 16 dias a partir de hoje.</p>';
         }
-      } catch (e) {
-        box.innerHTML = 'Não foi possível obter o clima agora. Verifique a ligação à internet.';
+      } catch {
+        box.innerHTML = '<p style="margin-top:8px; font-size:0.85rem; color:var(--muted);">Erro ao consultar o clima.</p>';
       }
     }
 
+    function renderBags() {
+      const total = state.bags.length;
+      const done = state.bags.filter(b => b.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('bagsProgress').innerHTML = total ? `
+        <div class="vote-bar-wrap" style="margin-top:0; margin-bottom:12px;">
+          <div class="vote-bar-label"><span>Concluído</span><span>${done}/${total} (${pct}%)</span></div>
+          <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${pct}%; background:var(--emerald);"></div></div>
+        </div>
+      ` : '';
+
+      const filtered = bagFilter === 'Todos' ? state.bags : state.bags.filter(b => (b.category || 'Geral') === bagFilter);
+      document.getElementById('bagsList').innerHTML = filtered.length === 0
+        ? '<p style="color:var(--muted); font-size:0.9rem;">Nenhum item nesta lista ainda.</p>'
+        : filtered.map(b => {
+          const ownerLabel = b.owner === 'geral' ? 'Todas' : getFamilyById(b.owner).name;
+          return `
+            <div class="list-item ${b.done ? 'done' : ''}">
+              <label style="display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; text-transform:none; letter-spacing:0; color:var(--ink); font-size:0.92rem; flex:1;">
+                <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBag(${b.id})" style="width:18px; height:18px; margin:0;">
+                <span class="item-text"><strong>${b.item}</strong> <span style="color:var(--muted); font-size:0.78rem;">• ${b.category || 'Geral'} (${ownerLabel})</span></span>
+              </label>
+              <button class="btn-soft btn-sm" onclick="removeBag(${b.id})">🗑️</button>
+            </div>
+          `;
+        }).join('');
+    }
+
     function renderAll() {
-      // Seletor superior
-      const sel = document.getElementById('currentFamilySelect');
-      sel.innerHTML = state.families.map(f => `<option value="${f.id}" ${f.id === state.currentFamilyId ? 'selected' : ''}>${f.name}</option>`).join('');
+      // Story chips no topo
+      document.getElementById('familyStoryBar').innerHTML = state.families.map(f => `
+        <button class="story-chip ${f.id === state.currentFamilyId ? 'active' : ''}"
+          style="${f.id === state.currentFamilyId ? `border-color:${f.color};` : ''}"
+          onclick="setCurrentFamily('${f.id}')">
+          <span class="chip-dot" style="background:${f.color};"></span>${f.name}
+        </button>
+      `).join('');
 
       // Lista de famílias
       document.getElementById('familiesList').innerHTML = state.families.map(f => `
-        <div class="family-item">
-          <div><span class="family-dot" style="background:${f.color}"></span><strong>${f.name}</strong></div>
-          <button class="btn-outline btn-small" onclick="editFamily('${f.id}')">✏️ Editar</button>
+        <div class="family-card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="family-avatar" style="background:${f.color};">${f.name.replace(/família\s*/i,'').charAt(0).toUpperCase() || 'F'}</div>
+            <strong>${f.name}</strong>
+          </div>
+          <button class="btn-soft btn-sm" onclick="editFamily('${f.id}')">✏️ Editar</button>
         </div>
       `).join('');
 
-      // Dono da mala
-      const bagOwner = document.getElementById('bagOwner');
-      bagOwner.innerHTML = `<option value="geral">🌍 Geral (Todas)</option>` +
+      // Select de dono da lista
+      document.getElementById('bagOwner').innerHTML = `<option value="geral">🌍 Geral (Todas)</option>` +
         state.families.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
 
+      // Gráfico de aprovação nas ideias
+      const totalIdeas = state.ideas.length;
+      const approvedIdeas = state.ideas.filter(i => i.approved).length;
+      const appPct = totalIdeas ? Math.round((approvedIdeas / totalIdeas) * 100) : 0;
+      document.getElementById('ideasSummaryChart').innerHTML = totalIdeas ? `
+        <div class="summary-chart-row">
+          <div class="donut" style="background: conic-gradient(var(--emerald) ${appPct}%, #E2E8F0 ${appPct}%);">
+            <div style="width:42px; height:42px; background:#F8FAFC; border-radius:50%; display:flex; align-items:center; justify-content:center;">${appPct}%</div>
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:0.95rem;">${approvedIdeas} de ${totalIdeas} ideias aprovadas</div>
+            <div style="font-size:0.8rem; color:var(--muted);">Vote nas opções favoritas e aprove para enviar ao roteiro.</div>
+          </div>
+        </div>
+      ` : '';
+
+      // Lista de Ideias
+      const totalFams = Math.max(1, state.families.length);
+      document.getElementById('ideasList').innerHTML = totalIdeas === 0
+        ? '<p style="color:var(--muted); font-size:0.9rem;">Ainda sem ideias. Publique o primeiro sítio acima!</p>'
+        : state.ideas.map(i => {
+          const fam = getFamilyById(i.familyId);
+          const votes = i.votes || [];
+          const votePct = Math.round((votes.length / totalFams) * 100);
+          const votedByMe = votes.includes(state.currentFamilyId);
+          return `
+            <div class="idea-card">
+              <div class="idea-header">
+                <div>
+                  <span class="badge" style="background:${fam.color}18; color:${fam.color};">${fam.name}</span>
+                  ${i.approved ? '<span class="badge badge-approved">✓ No Roteiro</span>' : ''}
+                  <div style="font-weight:800; font-size:1.05rem; margin-top:6px;">${i.title}</div>
+                  ${i.desc ? `<div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">${i.desc}</div>` : ''}
+                </div>
+                <button class="btn-soft btn-sm" onclick="removeIdea(${i.id})">🗑️</button>
+              </div>
+              <div class="vote-bar-wrap">
+                <div class="vote-bar-label">
+                  <span>Aprovação das famílias</span>
+                  <span>${votes.length}/${totalFams} votos (${votePct}%)</span>
+                </div>
+                <div class="vote-bar-track">
+                  <div class="vote-bar-fill" style="width:${votePct}%; background:${i.approved ? 'var(--emerald)' : 'var(--tram-yellow)'};"></div>
+                </div>
+              </div>
+              <div class="idea-actions">
+                <button class="btn-sm ${votedByMe ? 'btn-primary' : 'btn-soft'}" onclick="toggleVote(${i.id})">
+                  ${votedByMe ? '👍 Votado' : '👍 Votar'}
+                </button>
+                <button class="btn-sm btn-emerald" onclick="approveIdeaToRoute(${i.id})">
+                  ✅ ${i.approved ? 'Usar novamente no Roteiro' : 'Aprovar p/ Roteiro'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
       // Roteiro
-      const sorted = [...state.itinerary].sort((a,b) => a.date.localeCompare(b.date));
+      const sorted = [...state.itinerary].sort((a,b) => a.startDate.localeCompare(b.startDate));
       document.getElementById('itineraryList').innerHTML = sorted.length === 0
         ? '<p style="color:var(--muted); font-size:0.9rem;">Ainda sem trajetos confirmados.</p>'
         : sorted.map(i => {
           const fam = getFamilyById(i.familyId);
+          const mapsUrl = buildDirectionsUrl(i.from, i.to);
           return `
-            <div class="item-row">
-              <div>
-                <span class="stamp-badge" style="color:${fam.color}">${fam.name}</span>
-                <span style="font-size:0.82rem; font-weight:700; margin-left:6px;">📅 ${i.date}</span>
-                <div style="margin-top:6px; font-weight:600;">${i.from} → ${i.to}</div>
-                <div style="font-size:0.84rem; color:var(--muted);">⏱️ ${i.duration} ${i.notes ? '• ' + i.notes : ''}</div>
+            <div class="route-card" style="border-left-color:${fam.color};">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <span class="badge" style="background:${fam.color}18; color:${fam.color};">${fam.name}</span>
+                <button class="btn-soft btn-sm" onclick="removeItinerary(${i.id})">🗑️</button>
               </div>
-              <button class="btn-outline btn-small" onclick="removeItinerary(${i.id})">🗑️</button>
+              <div class="route-path">${i.from} <span>→</span> ${i.to}</div>
+              <div class="route-meta">
+                <span class="meta-pill">📅 ${i.startDate}${i.endDate && i.endDate !== i.startDate ? ' a ' + i.endDate : ''}</span>
+                <span class="meta-pill">⏱️ ${i.duration}</span>
+              </div>
+              ${i.notes ? `<div style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">${i.notes}</div>` : ''}
+              <a class="btn-link btn-primary btn-sm" href="${mapsUrl}" target="_blank" rel="noopener">🧭 Abrir Rota no Google Maps</a>
             </div>
           `;
         }).join('');
 
-      // Ideias
-      document.getElementById('ideasList').innerHTML = state.ideas.length === 0
-        ? '<p style="color:var(--muted); font-size:0.9rem;">Nenhuma ideia sugerida ainda.</p>'
-        : state.ideas.map(i => {
-          const fam = getFamilyById(i.familyId);
-          return `
-            <div class="item-row">
-              <div>
-                <span class="stamp-badge" style="color:${fam.color}">${fam.name}</span>
-                <div style="margin-top:6px; font-weight:600;">${i.title}</div>
-                ${i.desc ? `<div style="font-size:0.84rem; color:var(--muted);">${i.desc}</div>` : ''}
-              </div>
-              <button class="btn-blue btn-small" onclick="moveIdeaToItinerary(${i.id})">Usar</button>
-            </div>
-          `;
-        }).join('');
-
-      // Malas
-      document.getElementById('bagsList').innerHTML = state.bags.length === 0
-        ? '<p style="color:var(--muted); font-size:0.9rem;">A lista de malas está vazia.</p>'
-        : state.bags.map(b => {
-          const label = b.owner === 'geral' ? '🌍 Geral' : getFamilyById(b.owner).name;
-          return `
-            <div class="item-row">
-              <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:var(--ink);">
-                <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBag(${b.id})" style="width:auto; margin:0;">
-                <span class="${b.done ? 'item-done' : ''}"><strong>${b.item}</strong> <span style="color:var(--muted); font-size:0.8rem;">(${label})</span></span>
-              </label>
-              <button class="btn-outline btn-small" onclick="removeBag(${b.id})">🗑️</button>
-            </div>
-          `;
-        }).join('');
+      renderBags();
     }
 
     renderAll();
