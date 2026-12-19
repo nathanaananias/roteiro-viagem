@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passaporte de Viagem — Famílias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F6F1;
+      --card: #FFFFFF;
+      --ink: #2C2A29;
+      --muted: #6E6A65;
+      --blue: #1D6FA5;
+      --red: #D94E34;
+      --yellow: #E5A01D;
+      --purple: #7B3FA0;
+      --line: #E0DDD3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      background-image: radial-gradient(#dcd9cf 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding-bottom: 90px;
+    }
+
+    /* Cabeçalho estilo passaporte / carimbos */
+    header {
+      background: var(--card);
+      border-bottom: 3px dashed var(--blue);
+      padding: 16px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .stamp-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      border-radius: 999px;
+      padding: 6px 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transform: rotate(-1deg);
+    }
+    .active-user-bar {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-select {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px dashed var(--purple);
+      background: #FAF5FF;
+      color: var(--purple);
+      cursor: pointer;
+    }
+
+    /* Container principal */
+    main {
+      max-width: 780px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .tab-section { display: none; animation: fadeIn 0.2s ease; }
+    .tab-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cartões estilo Bilhete / Selo */
+    .ticket-card {
+      background: var(--card);
+      border: 2px dashed var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.03);
+    }
+    .ticket-card.blue { border-color: var(--blue); }
+    .ticket-card.red { border-color: var(--red); }
+    .ticket-card.yellow { border-color: var(--yellow); }
+    .ticket-card.purple { border-color: var(--purple); }
+
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1.5px solid currentColor;
+      transform: rotate(-1.5deg);
+    }
+
+    /* Formulários */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      background: #FCFBF8;
+      margin-bottom: 10px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
+    .btn-small { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* Lista de famílias */
+    .family-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-radius: 10px;
+      background: #FCFBF8;
+      border: 1.5px dashed var(--line);
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .family-dot {
+      width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px;
+    }
+
+    /* Itens de Roteiro e Malas */
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .item-done { opacity: 0.55; text-decoration: line-through; }
+
+    .weather-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF6E0;
+      border: 1.5px dashed var(--yellow);
+      color: #8A5A00;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Navegação Inferior Fixa */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--card);
+      border-top: 2px dashed var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .nav-btn.active { color: var(--blue); background: #EEF6FB; font-weight: 700; }
+
+    /* Modal de Confirmação */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 3px dashed var(--blue);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="stamp-title">✈️ Passaporte de Viagem</div>
+    <div class="active-user-bar">
+      <span>A usar como:</span>
+      <select id="currentFamilySelect" class="pill-select" onchange="setCurrentFamily(this.value)"></select>
+      <button class="btn-outline btn-small" onclick="copyShareLink()">🔗 Copiar Link</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SEPARADOR 1: FAMÍLIAS -->
+    <section id="tab-familias" class="tab-section active">
+      <div class="ticket-card purple">
+        <h2 style="color: var(--purple);">👨‍👩‍👧‍👦 Famílias na Viagem</h2>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+          Sem login e sem senha! Qualquer família pode editar o seu apelido ou adicionar uma nova família abaixo.
+        </p>
+        <div id="familiesList"></div>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <input type="text" id="newFamilyName" placeholder="Ex.: Família Silva" style="margin-bottom: 0;" />
+          <button class="btn-purple" onclick="addFamily()">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="ticket-card yellow">
+        <h2 style="color: var(--yellow);">🌤️ Consultar Clima para a Viagem</h2>
+        <div class="grid-2">
+          <div>
+            <label>Cidade de destino</label>
+            <input type="text" id="weatherCity" placeholder="Ex.: Londres, Viena, Porto" />
+          </div>
+          <div>
+            <label>Data da visita</label>
+            <input type="date" id="weatherDate" />
+          </div>
+        </div>
+        <button class="btn-yellow" onclick="checkWeather()">Verificar Previsão</button>
+        <div id="weatherResult" style="margin-top: 10px; font-size: 0.9rem;"></div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR 2: ROTEIRO -->
+    <section id="tab-roteiro" class="tab-section">
+      <div class="ticket-card blue">
+        <h2 style="color: var(--blue);">📅 Adicionar ao Roteiro</h2>
+        <div class="grid-2">
+          <div>
+            <label>Dia / Data</label>
+            <input type="date" id="tripDate" />
+          </div>
+          <div>
+            <label>Tempo estimado de viagem</label>
+            <input type="text" id="tripDuration" placeholder="Ex.: 25 min de metro" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Saída de onde?</label>
+            <input type="text" id="tripFrom" placeholder="Ex.: Hotel Central" />
+          </div>
+          <div>
+            <label>Para onde?</label>
+            <input type="text" id="tripTo" placeholder="Ex.: Torre de Belém" />
+          </div>
+        </div>
+        <label>Notas ou link do mapa (opcional)</label>
+        <input type="text" id="tripNotes" placeholder="Ex.: Comprar bilhetes antes" />
+        <button class="btn-blue" onclick="promptSaveItinerary()">Salvar Opção no Roteiro</button>
+      </div>
+
+      <div class="ticket-card">
+        <h2 style="color: var(--ink);">🗺️ Plano Confirmado</h2>
+        <div id="itineraryList"></div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR 3: IDEIAS -->
+    <section id="tab-ideias" class="tab-section">
+      <div class="ticket-card yellow">
+        <h2 style="color: var(--yellow);">💡 Indicar um Sítio / Ideia</h2>
+        <label>Nome do local ou passeio</label>
+        <input type="text" id="ideaTitle" placeholder="Ex.: Museu de História Natural" />
+        <label>Por que vale a pena ir? (opcional)</label>
+        <input type="text" id="ideaDesc" placeholder="Ex.: Entrada gratuita e ótimo para crianças" />
+        <button class="btn-yellow" onclick="addIdea()">Adicionar Ideia</button>
+      </div>
+
+      <div class="ticket-card">
+        <h2>📌 Mural de Ideias das Famílias</h2>
+        <div id="ideasList"></div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR 4: MALAS -->
+    <section id="tab-malas" class="tab-section">
+      <div class="ticket-card red">
+        <h2 style="color: var(--red);">🧳 Arrumar as Malas</h2>
+        <div class="grid-2">
+          <div>
+            <label>Item para levar</label>
+            <input type="text" id="bagItem" placeholder="Ex.: Adaptador de tomada, casacos..." />
+          </div>
+          <div>
+            <label>De quem é?</label>
+            <select id="bagOwner"></select>
+          </div>
+        </div>
+        <button class="btn-red" onclick="addBagItem()">+ Adicionar à Lista</button>
+      </div>
+
+      <div class="ticket-card">
+        <h2>✅ Checklist da Bagagem</h2>
+        <div id="bagsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra de Navegação Inferior -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('familias', this)"><span>🏠</span>Famílias</button>
+    <button class="nav-btn" onclick="switchTab('roteiro', this)"><span>🗺️</span>Roteiro</button>
+    <button class="nav-btn" onclick="switchTab('ideias', this)"><span>💡</span>Ideias</button>
+    <button class="nav-btn" onclick="switchTab('malas', this)"><span>🧳</span>Malas</button>
+  </nav>
+
+  <!-- Janela Modal de Confirmação -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2 style="color: var(--blue);">🛂 Confirmar Carimbo?</h2>
+      <p id="confirmMessage" style="font-size: 0.92rem; line-height: 1.5; color: var(--ink);"></p>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="closeModal()">Cancelar</button>
+        <button class="btn-blue" id="confirmBtn">Confirmar e Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = ['#1D6FA5', '#D94E34', '#7B3FA0', '#2D8A68', '#E5A01D', '#C23B75'];
+    const STORAGE_KEY = 'passaporte_viagem_familias_v1';
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      currentFamilyId: 'cantero',
+      families: [
+        { id: 'cantero', name: 'Família Cantero', color: '#1D6FA5' },
+        { id: 'mazzeto', name: 'Família Mazzeto', color: '#D94E34' }
+      ],
+      itinerary: [],
+      ideas: [],
+      bags: []
+    };
+
+    let pendingAction = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function openConfirmModal(message, onConfirm) {
+      document.getElementById('confirmMessage').innerHTML = message;
+      pendingAction = onConfirm;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.remove('open');
+      pendingAction = null;
+    }
+
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      if (pendingAction) pendingAction();
+      closeModal();
+    });
+
+    function getFamilyById(id) {
+      return state.families.find(f => f.id === id) || state.families[0];
+    }
+
+    function setCurrentFamily(id) {
+      state.currentFamilyId = id;
+      saveState();
+    }
+
+    function addFamily() {
+      const input = document.getElementById('newFamilyName');
+      const name = input.value.trim();
+      if (!name) return alert('Escreva o nome ou apelido da família.');
+      const newFam = {
+        id: 'fam_' + Date.now(),
+        name,
+        color: COLORS[state.families.length % COLORS.length]
+      };
+      state.families.push(newFam);
+      input.value = '';
+      saveState();
+    }
+
+    function editFamily(id) {
+      const fam = getFamilyById(id);
+      const novo = prompt('Alterar apelido/nome da família:', fam.name);
+      if (novo && novo.trim()) {
+        openConfirmModal(`Confirmar alteração de <strong>${fam.name}</strong> para <strong>${novo.trim()}</strong>?`, () => {
+          fam.name = novo.trim();
+          saveState();
+        });
+      }
+    }
+
+    function promptSaveItinerary() {
+      const date = document.getElementById('tripDate').value;
+      const from = document.getElementById('tripFrom').value.trim();
+      const to = document.getElementById('tripTo').value.trim();
+      const duration = document.getElementById('tripDuration').value.trim() || 'Não informado';
+      const notes = document.getElementById('tripNotes').value.trim();
+
+      if (!date || !from || !to) {
+        return alert('Preencha pelo menos a data, de onde sai e para onde vai.');
+      }
+
+      const fam = getFamilyById(state.currentFamilyId);
+      const msg = `
+        <strong>Data:</strong> ${date}<br>
+        <strong>Trajeto:</strong> ${from} → ${to}<br>
+        <strong>Tempo de viagem:</strong> ${duration}<br>
+        <strong>Registado por:</strong> ${fam.name}
+      `;
+
+      openConfirmModal(msg, () => {
+        state.itinerary.push({
+          id: Date.now(),
+          date, from, to, duration, notes,
+          familyId: fam.id
+        });
+        document.getElementById('tripFrom').value = '';
+        document.getElementById('tripTo').value = '';
+        document.getElementById('tripDuration').value = '';
+        document.getElementById('tripNotes').value = '';
+        saveState();
+      });
+    }
+
+    function removeItinerary(id) {
+      openConfirmModal('Remover este trajeto do roteiro?', () => {
+        state.itinerary = state.itinerary.filter(i => i.id !== id);
+        saveState();
+      });
+    }
+
+    function addIdea() {
+      const title = document.getElementById('ideaTitle').value.trim();
+      const desc = document.getElementById('ideaDesc').value.trim();
+      if (!title) return alert('Escreva o nome do sítio ou passeio.');
+      const fam = getFamilyById(state.currentFamilyId);
+      state.ideas.push({ id: Date.now(), title, desc, familyId: fam.id });
+      document.getElementById('ideaTitle').value = '';
+      document.getElementById('ideaDesc').value = '';
+      saveState();
+    }
+
+    function moveIdeaToItinerary(id) {
+      const idea = state.ideas.find(i => i.id === id);
+      if (!idea) return;
+      document.getElementById('tripTo').value = idea.title;
+      document.getElementById('tripNotes').value = idea.desc;
+      switchTab('roteiro', document.querySelectorAll('.nav-btn')[1]);
+      alert('Preencha a data e o local de saída para confirmar no roteiro!');
+    }
+
+    function addBagItem() {
+      const item = document.getElementById('bagItem').value.trim();
+      const owner = document.getElementById('bagOwner').value;
+      if (!item) return alert('Escreva o item que precisa levar.');
+      state.bags.push({ id: Date.now(), item, owner, done: false });
+      document.getElementById('bagItem').value = '';
+      saveState();
+    }
+
+    function toggleBag(id) {
+      const b = state.bags.find(x => x.id === id);
+      if (b) { b.done = !b.done; saveState(); }
+    }
+
+    function removeBag(id) {
+      state.bags = state.bags.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function copyShareLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('Link copiado! Envie para as outras famílias.');
+      });
+    }
+
+    // API gratuita Open-Meteo (sem chave!)
+    async function checkWeather() {
+      const city = document.getElementById('weatherCity').value.trim();
+      const date = document.getElementById('weatherDate').value;
+      const box = document.getElementById('weatherResult');
+      if (!city || !date) return alert('Informe a cidade e a data.');
+
+      box.innerHTML = 'A consultar previsão...';
+      try {
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=pt`);
+        const geo = await geoRes.json();
+        if (!geo.results || geo.results.length === 0) {
+          box.innerHTML = 'Cidade não encontrada. Tente outro nome.';
+          return;
+        }
+        const { latitude, longitude, name, country } = geo.results[0];
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&start_date=${date}&end_date=${date}`);
+        const w = await wRes.json();
+
+        if (w.daily && w.daily.time && w.daily.time.length > 0) {
+          const tmax = w.daily.temperature_2m_max[0];
+          const tmin = w.daily.temperature_2m_min[0];
+          const rain = w.daily.precipitation_probability_max[0] ?? 0;
+          box.innerHTML = `<div class="weather-box">📍 ${name} (${country}) — ${date}: ${tmin}°C a ${tmax}°C | Chuva: ${rain}%</div>`;
+        } else {
+          box.innerHTML = 'Previsão exata disponível apenas para datas até 16 dias a partir de hoje.';
+        }
+      } catch (e) {
+        box.innerHTML = 'Não foi possível obter o clima agora. Verifique a ligação à internet.';
+      }
+    }
+
+    function renderAll() {
+      // Seletor superior
+      const sel = document.getElementById('currentFamilySelect');
+      sel.innerHTML = state.families.map(f => `<option value="${f.id}" ${f.id === state.currentFamilyId ? 'selected' : ''}>${f.name}</option>`).join('');
+
+      // Lista de famílias
+      document.getElementById('familiesList').innerHTML = state.families.map(f => `
+        <div class="family-item">
+          <div><span class="family-dot" style="background:${f.color}"></span><strong>${f.name}</strong></div>
+          <button class="btn-outline btn-small" onclick="editFamily('${f.id}')">✏️ Editar</button>
+        </div>
+      `).join('');
+
+      // Dono da mala
+      const bagOwner = document.getElementById('bagOwner');
+      bagOwner.innerHTML = `<option value="geral">🌍 Geral (Todas)</option>` +
+        state.families.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+
+      // Roteiro
+      const sorted = [...state.itinerary].sort((a,b) => a.date.localeCompare(b.date));
+      document.getElementById('itineraryList').innerHTML = sorted.length === 0
+        ? '<p style="color:var(--muted); font-size:0.9rem;">Ainda sem trajetos confirmados.</p>'
+        : sorted.map(i => {
+          const fam = getFamilyById(i.familyId);
+          return `
+            <div class="item-row">
+              <div>
+                <span class="stamp-badge" style="color:${fam.color}">${fam.name}</span>
+                <span style="font-size:0.82rem; font-weight:700; margin-left:6px;">📅 ${i.date}</span>
+                <div style="margin-top:6px; font-weight:600;">${i.from} → ${i.to}</div>
+                <div style="font-size:0.84rem; color:var(--muted);">⏱️ ${i.duration} ${i.notes ? '• ' + i.notes : ''}</div>
+              </div>
+              <button class="btn-outline btn-small" onclick="removeItinerary(${i.id})">🗑️</button>
+            </div>
+          `;
+        }).join('');
+
+      // Ideias
+      document.getElementById('ideasList').innerHTML = state.ideas.length === 0
+        ? '<p style="color:var(--muted); font-size:0.9rem;">Nenhuma ideia sugerida ainda.</p>'
+        : state.ideas.map(i => {
+          const fam = getFamilyById(i.familyId);
+          return `
+            <div class="item-row">
+              <div>
+                <span class="stamp-badge" style="color:${fam.color}">${fam.name}</span>
+                <div style="margin-top:6px; font-weight:600;">${i.title}</div>
+                ${i.desc ? `<div style="font-size:0.84rem; color:var(--muted);">${i.desc}</div>` : ''}
+              </div>
+              <button class="btn-blue btn-small" onclick="moveIdeaToItinerary(${i.id})">Usar</button>
+            </div>
+          `;
+        }).join('');
+
+      // Malas
+      document.getElementById('bagsList').innerHTML = state.bags.length === 0
+        ? '<p style="color:var(--muted); font-size:0.9rem;">A lista de malas está vazia.</p>'
+        : state.bags.map(b => {
+          const label = b.owner === 'geral' ? '🌍 Geral' : getFamilyById(b.owner).name;
+          return `
+            <div class="item-row">
+              <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:var(--ink);">
+                <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBag(${b.id})" style="width:auto; margin:0;">
+                <span class="${b.done ? 'item-done' : ''}"><strong>${b.item}</strong> <span style="color:var(--muted); font-size:0.8rem;">(${label})</span></span>
+              </label>
+              <button class="btn-outline btn-small" onclick="removeBag(${b.id})">🗑️</button>
+            </div>
+          `;
+        }).join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
