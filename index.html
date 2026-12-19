@@ -58,7 +58,7 @@
       top: 0;
       z-index: 30;
       box-shadow: 0 4px 0 rgba(30, 32, 40, 0.16);
-      overflow: hidden;
+      overflow: visible;
     }
     .clouds-layer {
       position: absolute;
@@ -159,35 +159,104 @@
     .sync-pill.offline .sync-dot { background: #E52521; }
     .sync-pill.local .sync-dot { background: #FBD000; }
 
-    /* Seleção rápida de personagem no topo */
+    /* Seletor compacto de Player no topo (menu dropdown) */
     .story-bar {
+      position: relative;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
+      align-items: center;
+      padding-bottom: 2px;
     }
-    .story-bar::-webkit-scrollbar { display: none; }
-    .story-chip {
-      flex: 0 0 auto;
+    .player-picker-btn {
+      width: 100%;
+      max-width: 340px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
       border-radius: 999px;
       background: #FFFFFF;
       border: var(--border);
-      box-shadow: 0 2px 0 var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .player-picker-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .player-picker-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .player-picker-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .player-picker-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-picker-caret {
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .player-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 100%;
+      max-width: 340px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 6px 0 var(--ink);
+      padding: 6px;
+      z-index: 80;
+    }
+    .player-menu.open { display: block; }
+    .player-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: transparent;
+      box-shadow: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--ink);
       cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      text-align: left;
     }
-    .story-chip:active {
-      transform: translateY(2px);
-      box-shadow: 0 0 0 var(--ink);
+    .player-menu-item:active {
+      transform: none;
+      box-shadow: none;
+    }
+    .player-menu-item:hover {
+      background: var(--cream);
+    }
+    .player-menu-item.active {
+      background: #FEF9C3;
+      border-color: var(--ink);
+    }
+    .player-menu-divider {
+      height: 1.5px;
+      background: #E5E7EB;
+      margin: 4px 6px;
     }
     .p-badge {
       display: inline-flex;
@@ -1364,7 +1433,17 @@
       if (!e.target.closest('.autocomplete-wrap')) {
         document.querySelectorAll('.suggestions-box').forEach(b => b.classList.remove('open'));
       }
+      if (!e.target.closest('.story-bar')) {
+        const menu = document.getElementById('playerMenu');
+        if (menu) menu.classList.remove('open');
+      }
     });
+
+    function togglePlayerMenu(e) {
+      e.stopPropagation();
+      const menu = document.getElementById('playerMenu');
+      if (menu) menu.classList.toggle('open');
+    }
 
     /* GOOGLE MAPS */
     function searchMaps(inputId) {
@@ -1547,19 +1626,42 @@
       const uniqueDates = [...new Set(state.itinerary.map(i => i.startDate))].sort();
       document.getElementById('hudStatus').textContent = `★ ${uniqueDates.length} ${uniqueDates.length === 1 ? 'Fase' : 'Fases'} • ${state.families.length} ${state.families.length === 1 ? 'Player' : 'Players'}`;
 
-      // Seleção rápida no topo
-      document.getElementById('familyStoryBar').innerHTML = state.families.map((f, idx) => {
-        const pColor = getPlayerColor(idx, f);
-        const isActive = f.id === state.currentFamilyId;
-        return `
-          <button class="story-chip ${isActive ? 'active' : ''}"
-            style="${isActive ? `background:${pColor}; color:#fff;` : `background:#fff;`}"
-            onclick="setCurrentFamily('${f.id}')">
-            <span class="p-badge" style="${isActive ? `background:#fff; color:${pColor};` : `background:${pColor}; color:#fff;`}">P${idx + 1}</span>
-            <span>${f.name}</span>
+      // Seletor compacto (dropdown) no topo
+      const activeIdx = Math.max(0, state.families.findIndex(f => f.id === state.currentFamilyId));
+      const activeFam = state.families[activeIdx] || state.families[0];
+      const activeColor = getPlayerColor(activeIdx, activeFam);
+      document.getElementById('familyStoryBar').innerHTML = `
+        <button type="button" class="player-picker-btn" onclick="togglePlayerMenu(event)" aria-haspopup="listbox" aria-label="Escolher Player ativo">
+          <span class="player-picker-left">
+            <span class="player-picker-label">Jogando como</span>
+            <span class="p-badge" style="background:${activeColor}; color:#fff;">P${activeIdx + 1}</span>
+            <span class="player-picker-name">${activeFam.name}</span>
+          </span>
+          <span class="player-picker-caret">▾</span>
+        </button>
+        <div id="playerMenu" class="player-menu" role="listbox">
+          ${state.families.map((f, idx) => {
+            const pColor = getPlayerColor(idx, f);
+            const isActive = f.id === state.currentFamilyId;
+            return `
+              <button type="button" class="player-menu-item ${isActive ? 'active' : ''}" onclick="setCurrentFamily('${f.id}')">
+                <span style="display:inline-flex; align-items:center; gap:8px; min-width:0;">
+                  <span class="p-badge" style="background:${pColor}; color:#fff;">P${idx + 1}</span>
+                  <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${f.name}</span>
+                </span>
+                <span>${isActive ? '★' : ''}</span>
+              </button>
+            `;
+          }).join('')}
+          <div class="player-menu-divider"></div>
+          <button type="button" class="player-menu-item" onclick="openNewPlayerModal()">
+            <span style="display:inline-flex; align-items:center; gap:8px;">
+              <span class="p-badge" style="background:var(--coin-yellow); color:var(--ink);">+</span>
+              <span>Novo Player</span>
+            </span>
           </button>
-        `;
-      }).join('');
+        </div>
+      `;
 
       // Grelha Character Select + Slot Vazio para Novo Player
       document.getElementById('familiesGrid').innerHTML = state.families.map((f, idx) => {
